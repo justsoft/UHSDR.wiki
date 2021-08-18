@@ -75,8 +75,8 @@ What you will need: 您需要准备好：
 ##### Q: I am not able to reach the 500mA increase even at PA Bias value 115. What can I do? 即使已经将*PA Bias*值调整为115了，我仍然无法达到 500mA的电流增加。我该怎么办？
 A: Be sure to use none-defective, genuine RD16HHF. If one of the 2 PA mosfet is defective, for obvious reason, it is difficult to achieve the 500mA current increase. 请务必使用无缺陷的正品RD16HHF。2只功放MOSFET管中的任何一只出现故障，那很明显的原因就很难达到500mA的电流增加。 
 
-##### Q: I checked, both MOSFETs are okay. What can I do now?
-Some RD16HHF required a higher bias voltage to achieve the desired bias current. A modification to the bias voltage regulator U18 can help here. A resistor of 3k3 between pin 1 and 4 increases the bias voltage range by 0.8V. If this is still not sufficient use 2k2, which provides an increase of 1.2V. If these modification still not get you into the 500mA, check the PA transistors again and consider replacing them.
+##### Q: I checked, both MOSFETs are okay. What can I do now? 我检查过了两只MOSFET都没有问题。我现在能做什么？
+Some RD16HHF required a higher bias voltage to achieve the desired bias current. A modification to the bias voltage regulator U18 can help here. A resistor of 3k3 between pin 1 and 4 increases the bias voltage range by 0.8V. If this is still not sufficient use 2k2, which provides an increase of 1.2V. If these modification still not get you into the 500mA, check the PA transistors again and consider replacing them. 有一些RD16HHF管子需要更高的偏置电压才能实现所需的偏置电流。可以参照对偏置电压调节器 U18 的修改。在引脚 1 和 4 之间并入一只 3k3 电阻，可以将偏置电压范围增加 0.8V。如果这仍然不够，使用 2k2，它可以将偏置电压增加 1.2V。如果这些修改仍然不能让您实现 500mA的电流增值，请再次检查MOSFET功放管是否损坏并考虑更换它们。
  
 ### TX: RF Power Adjustment  
 Before this step the PA Bias *must* be set using the previous steps.  
