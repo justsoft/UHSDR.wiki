@@ -16,8 +16,10 @@ Once you finished the assembly and loading the firmware, you should run through 
 1. [Voltmeter Calibration 电压表的校准](#voltmeter-calibration)
 1. [Frequency Calibration 频率的校准](#frequency-calibration)
 
-## Input Test
+## Input Test 输入测试
 You should as first action test if all buttons and encoders are working as expected. Holding down any button during startup will bring you into the "INPUT TEST SCREEN". If this screen comes up each time you power on, you have a badly wired button or another hardware issue (solder bridge, defective gpio pin). The "Keys Initial" value represents the press keys at startup time. If you don't press a button but still "Keys Current" and "Keys Initial" show the same value, you have "stuck" keys. "Keys Current" must be "00000000" if no key is pressed. 
+
+您应该首先测试所有按钮和编码器是否正常工作。在启动过程中按住任意按钮将带您进入“INPUT TEST SCREEN”。如果每次开机时都出现此屏幕，则说明按钮接线错误或其他硬件问题（焊桥、gpio 引脚故障）。 屏幕上的“Keys Initial”值代表启动时按的键。如果您没有按下按钮，但“Keys Current”和“Keys Initial”仍显示相同的值，则说明该按键被卡住了。正常情况下如果没有按下任何键，“Keys Current”应该是“00000000”。
 
 Press each of the buttons and see if the display reacts to this.
 At least the "Keys Current" value must change if you press a key. In most case you should also see the function name of the button shown on the display (in some configurations some buttons don't have a function, then you don't see the function name). Turning the encoders should give you the correct direction of your turning action and the number of the encoder. 
