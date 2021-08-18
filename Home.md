@@ -1,5 +1,10 @@
-# Essential Calibration and Setup Steps
+# Essential Calibration and Setup Steps 基本校准和设置步骤
+Dirk275 5月11日编辑本页·83次修订 JustSoft翻译
+
 Once you finished the assembly and loading the firmware, you should run through a number of important setup steps and calibrations. There are plenty more things to configure, but the ones listed here should be done initially. And in most cases, you will not have to touch these again unless you modify the hardware or the firmware improves and you are asked to re-calibrate.
+
+完成组装并加载固件后，您就应该执行无数不少的非常重要的设置和校准工作。除本文提及外还有许多项需要配置，但这里列出的都是必须首先完成的。而且在大多数情况下这些配置和校准无须再次执行，除非您修改的硬件或改进的固件被要求需要重新校准。
+
 
 1. [Input Test](#input-test)
 1. [Touchscreen Setup](#touchscreen-setup)
@@ -254,5 +259,4 @@ Frequency calibration can be done either in TX or in RX mode and has only to be 
 1. Wait until the SAM demodulator has captured the carrier and the carrier frequency is displayed in the small frequency display and the small frequency display is stable 
 1. Go into Configuration menu to "Frequency Calib." Adjust the PPM value until the small frequency display shows exactly xxxxxx.000 Hz
 1. Save configuration by long press on "MENU" or "EXIT" button (F1)
-
 
