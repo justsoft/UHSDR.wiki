@@ -74,29 +74,30 @@ A: Be sure to use none-defective, genuine RD16HHF. If one of the 2 PA mosfet is 
 ##### Q: I checked, both MOSFETs are okay. What can I do now? 我检查过了两只MOSFET都没有问题。我现在能做什么？
 Some RD16HHF required a higher bias voltage to achieve the desired bias current. A modification to the bias voltage regulator U18 can help here. A resistor of 3k3 between pin 1 and 4 increases the bias voltage range by 0.8V. If this is still not sufficient use 2k2, which provides an increase of 1.2V. If these modification still not get you into the 500mA, check the PA transistors again and consider replacing them. 有一些RD16HHF管子需要更高的偏置电压才能实现所需的偏置电流。可以参照对偏置电压调节器 U18 的修改。在引脚 1 和 4 之间并入一只 3k3 电阻，可以将偏置电压范围增加 0.8V。如果这仍然不够，使用 2k2，它可以将偏置电压增加 1.2V。如果这些修改仍然不能让您实现 500mA的电流增值，请再次检查MOSFET功放管是否损坏并考虑更换它们。
  
-### TX: RF Power Adjustment  
-Before this step the PA Bias *must* be set using the previous steps.  
-It is mandatory to connect a dummy load or properly tuned antenna.
-You will need a way to measure the generated RF power. Best is to use an oscilloscope or proper RF power meter. The power meter of the UHSDR TRX can be used. But since it is not calibrated initially, it is only a rough estimation tool.
+### TX: RF Power Adjustment 射频功率调整
+Before this step the PA Bias *must* be set using the previous steps. 在进行此步骤之前，*必须*使用前面的步骤设置好_PA偏置_。
+It is mandatory to connect a dummy load or properly tuned antenna. 必须连接假负载或调谐好的天线。
+You will need a way to measure the generated RF power. Best is to use an oscilloscope or proper RF power meter. The power meter of the UHSDR TRX can be used. But since it is not calibrated initially, it is only a rough estimation tool. 您将需要有方法来测量产生的射频功率。 最好是使用一台示波器或合适的射频功率计。 可以使用设备本身的功率计但由于它没有被最初校准，所以只能当作是一个粗略的估计工具。 
 
-The standard mcHF supports 160m to 10m operation, although 160m transmit into an antenna without additional LPF between PA and antenna is not recommended. It is recommended to calibrate all bands from 160m to 10m.
 
-#### 5W Power Adjustments
-The mcHF is able to produce more than 5W on most bands. However, best signal quality is achieved with 5W or less.
-All power levels below 5W are derived from the 5W settings, thus it is important to calibrate the 5W setting properly.
+The standard mcHF supports 160m to 10m operation, although 160m transmit into an antenna without additional LPF between PA and antenna is not recommended. It is recommended to calibrate all bands from 160m to 10m. 标准的 mcHF 支持从 160m 波段至 10m波段的操作，虽然不建议在PA和天线之间没有LPF的情况下将160m波段信号传输到天线上去，但我们还是建议对从160m至10m波段各个波段都完成校准。
 
-1. Choose mode LSB or USB. 
-1. Set "PA Configuration Menu", "Tune Tone" to "Single". 
-1. Set "PA Configuration Menu", "Tune Power Level" to either "5W" or to "as TX PWR" and change TX power to "5W"
-1. Enter "PA Configuration Menu", "*xx*m 5W PWR Adjust" (replace *xx* with your bands 10, 12, ... ,160m). You will be able to change the value for a band only if the band is selected!
-1. Press F5 - "Tune".  
-1. Make sure you see "5W" as power indication in the blue "TX power" box. If not, see step 3.
-1. Set gain to achieve 5W of output power.
-1. If the output power is already near or over 5W with the current "5W PWR adjust" setting near its minimum, enable the "Reduce power on low bands" option (for frequencies < 8MHz) or "Reduce power on high bands" (>8 MHz) and try again. Note that after changing these options, the adjustments for all affected bands will need to be updated.
-1. Press F5 - "Tune" again.
+#### 5W Power Adjustments 5W功率调整
+The mcHF is able to produce more than 5W on most bands. However, best signal quality is achieved with 5W or less. mcHF 能够在大多数频段上输出超过 5W 的功率。 然而，最好的信号质量是在 5W 或更小的情况下实现的。
+All power levels below 5W are derived from the 5W settings, thus it is important to calibrate the 5W setting properly. 低于 5W 的所有功率档都是根据 5W 的设置而来，因此正确校准 5W 设置非常重要。
 
-#### TX: Adjustment For Maximum RF Power
-Procedure to setup RF power in `Full Power` menu for each frequency band you intend to use, the standard mcHF supports 160m to 10m operation, although 160m transmit without additional LPF between PA and antenna is not recommended.
+1. Choose mode LSB or USB. 选择 LSB 或 USB模式。
+1. Set "PA Configuration Menu", "Tune Tone" to "Single". 将“PA Configuration”菜单中的“Tune Tone”设置为“Single”。 
+1. Set "PA Configuration Menu", "Tune Power Level" to either "5W" or to "as TX PWR" and change TX power to "5W". 将“PA Configuration”菜单中的“Tune Power Level”设置为“5W”或“as TX PWR”并将TX功率更改为“5W”
+1. Enter "PA Configuration Menu", "*xx*m 5W PWR Adjust" (replace *xx* with your bands 10, 12, ... ,160m). You will be able to change the value for a band only if the band is selected! 进入“PA Configuration”菜单下的“*xx*m 5W PWR Adjust”（将 *xx* 替换为您当前选择的频段 10、12、...、160m）。 只有选择了波段，您才能更改波段的值！
+1. Press F5 - "Tune". 按下F5 - "Tune"键  
+1. Make sure you see "5W" as power indication in the blue "TX power" box. If not, see step 3. 确保在蓝色的“TX power”框中看到“5W”作为功率指示。 如果没有，请参阅步骤 3。
+1. Set gain to achieve 5W of output power. 设置增益以达到 5W 的输出功率。
+1. If the output power is already near or over 5W with the current "5W PWR adjust" setting near its minimum, enable the "Reduce power on low bands" option (for frequencies < 8MHz) or "Reduce power on high bands" (>8 MHz) and try again. Note that after changing these options, the adjustments for all affected bands will need to be updated. 如果输出功率已经接近或超过 5W，并且当前的“5W PWR 调整”设置接近其最小值，请启用“降低低频段功率”选项（频率 < 8MHz）或“降低高频段功率”（ >8 MHz）并重试。 请注意，更改这些选项后，所有受影响频段的调整都需要更新。
+1. Press F5 - "Tune" again. 再次按 F5 - “调谐”。
+
+#### TX: Adjustment For Maximum RF Power 调整最大射频功率
+Procedure to setup RF power in `Full Power` menu for each frequency band you intend to use, the standard mcHF supports 160m to 10m operation, although 160m transmit without additional LPF between PA and antenna is not recommended. 以下是为想要使用全功率“Full Power”的各个频段下设置射频功率的过程，标准 mcHF 支持 160m 到 10m 操作，尽管不建议在 PA 和天线之间没有额外 LPF 的情况下进行 160m 传输。
 
 1. Choose mode LSB or USB. 
 1. Set "PA Configuration Menu", "Tune Tone" to "Single". 
