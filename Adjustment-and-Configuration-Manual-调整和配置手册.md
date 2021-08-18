@@ -61,11 +61,11 @@ What you will need: 您需要准备好：
 【可选】连上假负载或天线。实际上现阶段不是必须要接上假负载或天线的，因为如果一切都正常的话理应不会有实际的射频产生。但是为了安全起见也是为了方便下一步的校准工作现在可以接上加假负载或天，反正也不损失什么。
 1. Connect a microphone or cw paddles to your mchf 插上手麦或电键 
 1. Put an amperemeter in the positive power supply line (range 2A) and switch on mcHF 把电流表（2A量程）串入电源正极供电线并打开mcHF
-1. Choose mode _LSB_ or _USB_, the band is _not_ important.
-1. Make sure nothing is connected to the extern line in port of the TRX. 
-1. If you use a microphone wit PTT switch, choose TX audio input to be coming from one of the "Line In" sources by long pressing M3 (multiple times). The TX audio source should show L>R (line in right channel) or L>L (line in left channel). If no microphone is connected, MIC (microphone) TX audio source will work too.
-1. Enter "PA Configuration Menu", "PA Bias".
-1. Setting must be "0" (if not - correct it after pressing PTT briefly).
+1. Choose mode _LSB_ or _USB_, the band is _not_ important. 换为_LSB_或_USB_模式，不用管在哪个频段
+1. Make sure nothing is connected to the extern line in port of the TRX. 确认设备的_Line In_端口没有插入任何东西
+1. If you use a microphone wit PTT switch, choose TX audio input to be coming from one of the "Line In" sources by long pressing M3 (multiple times). The TX audio source should show L>R (line in right channel) or L>L (line in left channel). If no microphone is connected, MIC (microphone) TX audio source will work too. 如果您使用的是带有麦克风的PTT手咪，需要多次长按M3，把发射音频来源修改为“Line In”之一，屏幕上发射音频来源应该显示为L>R(右声道线路输入)或L>L(左声道线路输入)。如果手咪上没有麦克风那么即使MIC(麦克风)为发射音频源也可以。
+1. Enter "PA Configuration Menu", "PA Bias". 进入"PA Configuration Menu"配置项下的"PA Bias"。
+1. Setting must be "0" (if not - correct it after pressing PTT briefly). 这是的值必须是"0"(如果不是 - 在短按PTT后更正为0)
 1. Press PTT or CW paddle. It is important that *no RF is being produced*.
 1. The measured current at this point is the "start mark", write it down. Be sure to have the PA Bias set to the lowest possible value. 
 1. Now adjust bias so that measure current is 500mA higher than this "start mark". E.g. you measure 460mA in the previous step, so the target current is around 960mA (460+500).
