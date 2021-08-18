@@ -58,6 +58,7 @@ What you will need: 您需要准备好：
 
 ### Basic BIAS Adjustment for mcHF RF Board (upto version 0.6) mcHF射频板(直至0.6版本)的基础偏置调整
 1. [Optional] Connect dummy load or antenna. Since no actual RF is being produced if everything goes right, the mcHF doesn't have to be connected to a dummy load or antenna. But to play safe, it doesn't hurt and is required for the next calibration steps anyway.
+【可选】连上假负载或天线。实际上mcHF不是必须要接上假负载或天线的，因为如果一切都正常的话理应不会有实际的射频产生。但是为了安全也是下一步测试的需要现在可以接上加假负载或天，反正也不损失什么。
 1. Connect a microphone or cw paddles to your mchf. 
 1. Put an amperemeter in the positive power supply line (range 2A) and switch on mcHF
 1. Choose mode _LSB_ or _USB_, the band is _not_ important.
