@@ -99,16 +99,16 @@ All power levels below 5W are derived from the 5W settings, thus it is important
 #### TX: Adjustment For Maximum RF Power 调整最大射频功率
 Procedure to setup RF power in `Full Power` menu for each frequency band you intend to use, the standard mcHF supports 160m to 10m operation, although 160m transmit without additional LPF between PA and antenna is not recommended. 以下是为想要使用全功率“Full Power”的各个频段下设置射频功率的过程，标准 mcHF 支持 160m 到 10m 操作，尽管不建议在 PA 和天线之间没有额外 LPF 的情况下进行 160m 传输。
 
-1. Choose mode LSB or USB. 
-1. Set "PA Configuration Menu", "Tune Tone" to "Single". 
-1. Set "PA Configuration Menu", "Tune Power Level" to either "Full" or to "as TX PWR" and change TX power to "Full"
-1. Enter "PA Configuration Menu", "*xx*m Full PWR Adjust" (replace *xx* with your bands10, 12, ... ,160m). You will be able to change the value for a band only if the band is selected!
-1. Press F5 - "Tune".  
-1. Make sure you see "Full" as power indication in the blue "TX power" box. If not, see step 3.
-1. Set the gain up to the point, where RF power stays at maximum and only DC current increases  
-1. Reduce the gain back to get approximately 1dB less RF power (down-to 79%). To avoid possible instability of the PA a setting power back -1.5dB (down to 70%) is recommended.
+1. Choose mode LSB or USB. 选择 LSB 或 USB 模式
+1. Set "PA Configuration Menu", "Tune Tone" to "Single". 将“PA Configuration”菜单中的“Tune Tone”设置为“Single”。
+1. Set "PA Configuration Menu", "Tune Power Level" to either "Full" or to "as TX PWR" and change TX power to "Full" 将“PA Configuration”菜单中“Tune Power Level”设置为“Full”或“as TX PWR”并将TX power更改为“Full”
+1. Enter "PA Configuration Menu", "*xx*m Full PWR Adjust" (replace *xx* with your bands10, 12, ... ,160m). You will be able to change the value for a band only if the band is selected! 进入“PA Configuration”菜单中的“*xx*m Full PWR Adjust”（用您的bands10, 12, ... ,160m 替换*xx*）。只有选择了波段，您才能更改波段的值！
+1. Press F5 - "Tune".  按 F5 - “Tune”按钮
+1. Make sure you see "Full" as power indication in the blue "TX power" box. If not, see step 3. 确保在蓝色的“TX power”框中看到“Full”作为电源指示。如果没有，请参阅步骤 3。
+1. Set the gain up to the point, where RF power stays at maximum and only DC current increases 将增益设置到射频功率保持最大且仅直流电流刚开始增加的点
+1. Reduce the gain back to get approximately 1dB less RF power (down-to 79%). To avoid possible instability of the PA a setting power back -1.5dB (down to 70%) is recommended. 将增益降低回大约 1dB 的射频功率（低至 79%）。为避免 PA 可能出现的不稳定，建议将功率回退 -1.5dB（低至 70%）。
 
-Using the integrated two tone signal generator, you can also adjust for nice looking two tone signal with an oscilloscope instead of using the above procedure. You will have lower maximum output power settings when using this method, since it will keep you in the (more) linear range of the PA.  
+Using the integrated two tone signal generator, you can also adjust for nice looking two tone signal with an oscilloscope instead of using the above procedure. You will have lower maximum output power settings when using this method, since it will keep you in the (more) linear range of the PA. 使用集成的双音信号发生器，您还可以使用示波器调整漂亮的双音信号，而不是使用上述过程。 使用此方法时，您的最大输出功率设置将较低，因为它会使您保持在 PA 的（更多）线性范围内。
 
 #### TX: Adjustment RF Power Meter
 The RF Power Meter should be calibrated to show proper values. Calibration needs to be done for some but not all bands, the software calculates the values for other bands.
