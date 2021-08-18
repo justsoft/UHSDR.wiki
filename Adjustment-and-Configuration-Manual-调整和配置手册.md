@@ -53,10 +53,10 @@ What you will need: 您需要准备好：
 1. An ampere meter OR a power supply with sufficiently accurate current measurement (minium resolution 10mA) 一块最大量程大于2A的电流表或具有精度最少10mA的电流指示的电源
 1. A dummy load capable of handling at least 10W or more (20W or more recommended). If dummy load is not available, an alternative is an antenna (then calibration should be done only in the antenna bands and with an SWR meter to verify low SWR) 一个最少10瓦的假负载（建议最好20瓦或更高）。如果没有假负载，也可以用天线替代（PA功率校准就只能在那些天线具有低驻波的频段进行）。
 
-1. [Optional] HF Power Meter
-1. [Optional] Oscilloscope
+1. [Optional 选件] HF Power Meter 射频功率计
+1. [Optional 选件] Oscilloscope 示波器
 
-### Basic BIAS Adjustment for mcHF RF Board (upto version 0.6)
+### Basic BIAS Adjustment for mcHF RF Board (upto version 0.6) mcHF射频板(直至0.6版本)的基础偏置调整
 1. [Optional] Connect dummy load or antenna. Since no actual RF is being produced if everything goes right, the mcHF doesn't have to be connected to a dummy load or antenna. But to play safe, it doesn't hurt and is required for the next calibration steps anyway.
 1. Connect a microphone or cw paddles to your mchf. 
 1. Put an amperemeter in the positive power supply line (range 2A) and switch on mcHF
