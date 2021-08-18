@@ -47,11 +47,12 @@ Skip this if you don't have the touchscreen connections fitted.
 ## SWR/Power Meter Reverse/Forward Orientation
 If you finished the PA and you can measure HF output coming out of the mcHF in Tune mode, but SWR meter does not show a proper SWR and no power is shown on the meters of the mcHF, you most likely will have to switch the orientation of the SWR meter in software. Go to the "Configuration" menu and set "SWR/PWR Meter FWD/REV Swap" to "ON".
 
-## PA Power Calibration
-What you will need:
-1. Operational PTT switch connected to the microphone/ptt connector or CW paddles connected to the CW keyer port
-1. An ampere meter OR a power supply with sufficiently accurate current measurement (minium resolution 10mA)
-1. A dummy load capable of handling at least 10W or more (20W or more recommended). If dummy load is not available, an alternative is an antenna (then calibration should be done only in the antenna bands and with an SWR meter to verify low SWR)
+## PA Power Calibration PA功率校准
+What you will need: 您需要准备好：
+1. Operational PTT switch connected to the microphone/ptt connector or CW paddles connected to the CW keyer port 插入Mic/PTT插口的麦克风/PTT手麦或插入Key口的电键
+1. An ampere meter OR a power supply with sufficiently accurate current measurement (minium resolution 10mA) 一块最大量程大于2A的电流表或具有精度最少10mA的电流指示的电源
+1. A dummy load capable of handling at least 10W or more (20W or more recommended). If dummy load is not available, an alternative is an antenna (then calibration should be done only in the antenna bands and with an SWR meter to verify low SWR) 一个最少10瓦的假负载（建议最好20瓦或更高）。如果没有假负载，也可以用天线替代（PA功率校准就只能在那些天线具有低驻波的频段进行）。
+
 1. [Optional] HF Power Meter
 1. [Optional] Oscilloscope
 
