@@ -66,9 +66,9 @@ What you will need: 您需要准备好：
 1. If you use a microphone wit PTT switch, choose TX audio input to be coming from one of the "Line In" sources by long pressing M3 (multiple times). The TX audio source should show L>R (line in right channel) or L>L (line in left channel). If no microphone is connected, MIC (microphone) TX audio source will work too. 如果您使用的是带有麦克风的PTT手咪，需要多次长按M3，把发射音频来源修改为“Line In”之一，屏幕上发射音频来源应该显示为L>R(右声道线路输入)或L>L(左声道线路输入)。如果手咪上没有麦克风那么即使MIC(麦克风)为发射音频源也可以。
 1. Enter "PA Configuration Menu", "PA Bias". 进入"PA Configuration Menu"配置项下的"PA Bias"。
 1. Setting must be "0" (if not - correct it after pressing PTT briefly). 这是的值必须是"0"(如果不是 - 在短按PTT后更正为0)
-1. Press PTT or CW paddle. It is important that *no RF is being produced*.
-1. The measured current at this point is the "start mark", write it down. Be sure to have the PA Bias set to the lowest possible value. 
-1. Now adjust bias so that measure current is 500mA higher than this "start mark". E.g. you measure 460mA in the previous step, so the target current is around 960mA (460+500).
+1. Press PTT or CW paddle. It is important that *no RF is being produced*. 按下PTT或电键。重要的是这个时候*不应该产生射频输出*
+1. The measured current at this point is the "start mark", write it down. Be sure to have the PA Bias set to the lowest possible value. 写下这个时候测量到的电流，作为“开始标记”。确保将PA偏置设置为尽可能的最低值。
+1. Now adjust bias so that measure current is 500mA higher than this "start mark". E.g. you measure 460mA in the previous step, so the target current is around 960mA (460+500). 现在调整*PA Bias*设置值，使测量的电流比这个“开始标记”高出 500mA。例如，您在上一步中测量了 460mA，因此目标电流约为 960mA（460+500）。
 
 #### FAQ PA Bias
 
