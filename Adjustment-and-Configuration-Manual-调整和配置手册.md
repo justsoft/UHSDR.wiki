@@ -70,10 +70,10 @@ What you will need: 您需要准备好：
 1. The measured current at this point is the "start mark", write it down. Be sure to have the PA Bias set to the lowest possible value. 写下这个时候测量到的电流，作为“开始标记”。确保将PA偏置设置为尽可能的最低值。
 1. Now adjust bias so that measure current is 500mA higher than this "start mark". E.g. you measure 460mA in the previous step, so the target current is around 960mA (460+500). 现在调整*PA Bias*设置值，使测量的电流比这个“开始标记”高出 500mA。例如，您在上一步中测量了 460mA，因此目标电流约为 960mA（460+500）。
 
-#### FAQ PA Bias
+#### FAQ PA Bias PA偏置校准的常见问题及解答
 
-##### Q: I am not able to reach the 500mA increase even at PA Bias value 115. What can I do?
-A: Be sure to use none-defective, genuine RD16HHF. If one of the 2 PA mosfet is defective, for obvious reason, it is difficult to achieve the 500mA current increase. 
+##### Q: I am not able to reach the 500mA increase even at PA Bias value 115. What can I do? 即使已经将*PA Bias*值调整为115了，我仍然无法达到 500mA的电流增加。我该怎么办？
+A: Be sure to use none-defective, genuine RD16HHF. If one of the 2 PA mosfet is defective, for obvious reason, it is difficult to achieve the 500mA current increase. 请务必使用无缺陷的正品RD16HHF。2只功放MOSFET管中的任何一只出现故障，那很明显的原因就很难达到500mA的电流增加。 
 
 ##### Q: I checked, both MOSFETs are okay. What can I do now?
 Some RD16HHF required a higher bias voltage to achieve the desired bias current. A modification to the bias voltage regulator U18 can help here. A resistor of 3k3 between pin 1 and 4 increases the bias voltage range by 0.8V. If this is still not sufficient use 2k2, which provides an increase of 1.2V. If these modification still not get you into the 500mA, check the PA transistors again and consider replacing them.
