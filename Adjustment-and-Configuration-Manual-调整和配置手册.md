@@ -1,9 +1,7 @@
 # Essential Calibration and Setup Steps 基本校准和设置步骤
 Dirk275 5月11日编辑本页·83次修订 JustSoft翻译
 
-Once you finished the assembly and loading the firmware, you should run through a number of important setup steps and calibrations. There are plenty more things to configure, but the ones listed here should be done initially. And in most cases, you will not have to touch these again unless you modify the hardware or the firmware improves and you are asked to re-calibrate.
-
-完成组装并加载固件后，您就应该执行无数不少的非常重要的设置和校准工作。除本文提及外还有许多项需要配置，但这里列出的都是必须首先完成的。而且在大多数情况下这些配置和校准无须再次执行，除非您修改的硬件或改进的固件被要求需要重新校准。
+Once you finished the assembly and loading the firmware, you should run through a number of important setup steps and calibrations. There are plenty more things to configure, but the ones listed here should be done initially. And in most cases, you will not have to touch these again unless you modify the hardware or the firmware improves and you are asked to re-calibrate. 完成组装并加载固件后，您就应该执行无数不少的非常重要的设置和校准工作。除本文提及外还有许多项需要配置，但这里列出的都是必须首先完成的。而且在大多数情况下这些配置和校准无须再次执行，除非您修改的硬件或改进的固件被要求需要重新校准。
 
 
 1. [Input Test 输入测试](#input-test)
@@ -17,35 +15,33 @@ Once you finished the assembly and loading the firmware, you should run through 
 1. [Frequency Calibration 频率的校准](#frequency-calibration)
 
 ## Input Test 输入测试
-You should as first action test if all buttons and encoders are working as expected. Holding down any button during startup will bring you into the "INPUT TEST SCREEN". If this screen comes up each time you power on, you have a badly wired button or another hardware issue (solder bridge, defective gpio pin). The "Keys Initial" value represents the press keys at startup time. If you don't press a button but still "Keys Current" and "Keys Initial" show the same value, you have "stuck" keys. "Keys Current" must be "00000000" if no key is pressed. 
+You should as first action test if all buttons and encoders are working as expected. Holding down any button during startup will bring you into the "INPUT TEST SCREEN". If this screen comes up each time you power on, you have a badly wired button or another hardware issue (solder bridge, defective gpio pin). The "Keys Initial" value represents the press keys at startup time. If you don't press a button but still "Keys Current" and "Keys Initial" show the same value, you have "stuck" keys. "Keys Current" must be "00000000" if no key is pressed. 您应该首先测试所有按钮和编码器是否正常工作。在启动过程中按住任意按钮将带您进入“INPUT TEST SCREEN”。如果每次开机时都出现此屏幕，则说明按钮接线错误或其他硬件问题（焊桥、gpio 引脚故障）。 屏幕上的“Keys Initial”值代表启动时按的键。如果您没有按下按钮，但“Keys Current”和“Keys Initial”仍显示相同的值，则说明该按键被卡住了。正常情况下如果没有按下任何键，“Keys Current”应该是“00000000”。
 
-您应该首先测试所有按钮和编码器是否正常工作。在启动过程中按住任意按钮将带您进入“INPUT TEST SCREEN”。如果每次开机时都出现此屏幕，则说明按钮接线错误或其他硬件问题（焊桥、gpio 引脚故障）。 屏幕上的“Keys Initial”值代表启动时按的键。如果您没有按下按钮，但“Keys Current”和“Keys Initial”仍显示相同的值，则说明该按键被卡住了。正常情况下如果没有按下任何键，“Keys Current”应该是“00000000”。
-
-Press each of the buttons and see if the display reacts to this.
-At least the "Keys Current" value must change if you press a key. In most case you should also see the function name of the button shown on the display (in some configurations some buttons don't have a function, then you don't see the function name). Turning the encoders should give you the correct direction of your turning action and the number of the encoder. 
+Press each of the buttons and see if the display reacts to this. 按下每个按钮，看看显示屏是否对此做出相应的反应。
+At least the "Keys Current" value must change if you press a key. In most case you should also see the function name of the button shown on the display (in some configurations some buttons don't have a function, then you don't see the function name). Turning the encoders should give you the correct direction of your turning action and the number of the encoder. 如果您按下某个键，至少屏幕上“Keys Current”的值会改变。 在大多数情况下，您还应该在显示屏上看到按钮的功能名称（在某些配置中，某些按钮没有功能，因此您看不到功能名称）。 转动编码器应该为您提供正确的转动方向和编码器的编号。
 
 Last but not least you can test if the screen responds to touch actions. Even without calibration you should see some coordinates display if you press on the touchscreen. 
-If you see "Touch (no cntlr)" but no coordinates, then the firmware cannot speak to the touchscreen controller via SPI. This is in general a wiring / hardware issue you should fix.
+If you see "Touch (no cntlr)" but no coordinates, then the firmware cannot speak to the touchscreen controller via SPI. This is in general a wiring / hardware issue you should fix. 最后但并非最不重要的是，您可以测试屏幕是否响应触摸操作。 即使没有校准，如果您按下触摸屏，您也应该看到一些坐标显示。如果您看到“Touch (no cntlr)”但没有坐标，则是固件无法通过SPI与触摸屏控制器通信。 这通常是接线或硬件问题。
 
-## Touchscreen Setup
-If you added touchscreen connections, check if the touchscreen is working correctly using the following procedure
+## Touchscreen Setup 触摸屏设置
+If you added touchscreen connections, check if the touchscreen is working correctly using the following procedure 如果您添加了触摸屏连接，请使用以下步骤检查触摸屏是否正常工作
 
-Skip this if you don't have the touchscreen connections fitted. 
+Skip this if you don't have the touchscreen connections fitted. 如果您没有安装触摸屏连接，请跳过此步骤。
 
-1. Touch screen at any point while simultaneously pressing the boot button to start the machine
-1. Keep touch screen pressed until screen with calibration information appears
-1. Follow the instructions on the following screens (which involves calibration by touching several points on the touch screen with your touch pen or fingers)
-1. After the calibration procedure, enjoy the touchscreen functions!
+1. Touch screen at any point while simultaneously pressing the boot button to start the machine 在触摸屏上按任意位置同时按下电源键启动设备
+1. Keep touch screen pressed until screen with calibration information appears 继续保持按住触摸屏直到校准画面出现
+1. Follow the instructions on the following screens (which involves calibration by touching several points on the touch screen with your touch pen or fingers) 按照屏幕上的说明进行操作（包括用触控笔或手指触摸触摸屏上的几个点进行校准）
+1. After the calibration procedure, enjoy the touchscreen functions! 较准完成后就可以享受触摸屏的功能了！
 
-## Basic Setup
+## Basic Setup 基本设置
 
-*  Go to standard menu, set RX/TX Xlate to -12khz. 
-*  If you have no MCP9801 temperature sensor fitted (mcHF 0.6.x for instance), set TCXO to OFF
+*  Go to *Standard Menu*, set _RX/TX Freq Xlate_ to *RX -12kHz*. 进入*Standard Menu*，将 _RX/TX Freq Xlate_ 设置为 *RX -12kHz*。
+*  If you have no MCP9801 temperature sensor fitted (mcHF 0.6.x for instance), set TCXO to OFF 如果您没有安装 MCP9801 温度传感器（例如 mcHF 0.6.x），请将 TCXO 设置为 OFF
  
 
 
-## SWR/Power Meter Reverse/Forward Orientation
-If you finished the PA and you can measure HF output coming out of the mcHF in Tune mode, but SWR meter does not show a proper SWR and no power is shown on the meters of the mcHF, you most likely will have to switch the orientation of the SWR meter in software. Go to the "Configuration" menu and set "SWR/PWR Meter FWD/REV Swap" to "ON".
+## SWR/Power Meter Reverse/Forward Orientation SWR驻波/反向/正向功率计
+If you finished the PA and you can measure HF output coming out of the mcHF in Tune mode, but SWR meter does not show a proper SWR and no power is shown on the meters of the mcHF, you most likely will have to switch the orientation of the SWR meter in software. Go to the "Configuration" menu and set "SWR/PWR Meter FWD/REV Swap" to "ON". 如果您完成了 PA 并且您可以在调谐模式下测量来自 mcHF 的 HF 输出，但是 SWR 表没有显示正确的 SWR 并且 mcHF 的表上没有显示功率，您很可能需要在软件中切换 SWR 表的方向。进入“Configuration Menu”并将“SWR/PWR Meter FWD/REV Swap”设置为“ON”。
 
 ## PA Power Calibration PA功率校准
 What you will need: 您需要准备好：
