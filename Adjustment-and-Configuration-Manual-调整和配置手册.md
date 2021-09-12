@@ -137,48 +137,57 @@ mcHF 能够在大多数频段上输出超过 5W 的功率。 然而，最好的�
 1. 按下 F5 - "Tune"。 `Press F5 - "Tune".` 
 1. 将耦合调整值设置到射频功率计显示大约 5W 的点。 `Set the coupling up to the point, where RF power meter shows roughly 5W.`
 
-### TX: FM And Digital Modes  
-Please, keep in mind that transmitting FM or digital modes means there is a continuous carrier of a chosen power present at the RF output. It is highly advisable to have an adequate cooling of PA stage.  
+### TX: FM和数字模式 `FM And Digital Modes` 
 
-## IQ Calibration
-In the real world certain hardware-related influences affect the analog IQ signal in the mcHF. It is not perfectly symmetrical and the phase may not be exactly 90 degrees and/or the amplitudes may not be exactly equal. In the software domain we can use calibration to reduce/correct this problem.
-This requires careful adjustment of IQ phase and gain balance both for the RX and TX signal path.
+请记住发射FM或数字模式信号意味着所选定的功率的连续载波将通过RF端输出。 工作在这类模式下强烈建议功放输出部分具有充分的散热装置。
+> Please, keep in mind that transmitting FM or digital modes means there is a continuous carrier of a chosen power present at the RF output. It is highly advisable to have an adequate cooling of PA stage.  
+
+## IQ 校准 `IQ Calibration`
+在现实世界中，某些与硬件相关的因素会影响 mcHF 中的模拟 IQ 信号。 它可能不是完全对称的，相位差也可能不完全是 90 度并且或者幅度可能不完全相等。 但在在软件里我们可以使用校准来减少或纠正这个问题。
+这需要仔细调整 RX 和 TX 信号路径的 IQ 相位和增益平衡。
+从版本 1.5.7 开始的 mcHF 一共提供了3组参数， 其中2组用于在给定的转换模式下接收和发送。 第三组用于在 CW 传输（以及所有其他未转换传输，不推荐）的情况下进行调整。 首先在USB和转换模式下进行调整。 完成后，继续调整 CW 模式。 CW 模式调整不使用频率转换，这些是与 USB 转换模式不同的软件参数，因此请按照调整进行到底。
+对于仅接收，现在 [从版本 1.5.8 开始] 能够自动校正 IQ 的相位和幅度不平衡（请参阅点 RX IQ 调整）。
+> In the real world certain hardware-related influences affect the analog IQ signal in the mcHF. It is not perfectly symmetrical and the phase may not be exactly 90 degrees and/or the amplitudes may not be exactly equal. In the software domain we can use calibration to reduce/correct this problem.
+> This requires careful adjustment of IQ phase and gain balance both for the RX and TX signal path.
 The mcHF from version 1.5.7 provides 3 groups of adjustments. 2 groups are for receive and transmission in a given translation mode. The third group is for adjustments in case of CW transmission (and all other untranslated transmission, which is not recommended). First of all make the adjustments in USB and translate mode. When complete, continue through the adjustments for CW mode. The CW mode adjustments do not use frequency translate, these are different software parameters to USB translate mode, so follow the adjustments through to the end.
-For receive only, there is now [Valid from 1.5.8] the ability for an automatically adjusted IQ phase and amplitude imbalance correction (see point RX IQ adjustments).
+> For receive only, there is now [Valid from 1.5.8] the ability for an automatically adjusted IQ phase and amplitude imbalance correction (see point RX IQ adjustments).
 
-### TX IQ Adjustments [Valid from 1.5.2]
-You will need a SSB receiver for 80m and 10m, or an spectrum analyzer for this frequency range. 
+### TX IQ 调整 [从版本 1.5.2 开始] `TX IQ Adjustments [Valid from 1.5.2]`
+您将需要一个可工作在 80m 和 10m 波段的 SSB 接收器，或用于该频率范围的频谱分析仪。
+这是针对 -12khz 频率转换的说明。 如果您想使用不同的转换频率，建议在所需的转换模式下执行相应的配置过程。 虽然整体方法相同，但频率会发生变化，因此如果有疑问，我们建议还是使用 -12kHz 频率转换。
+> You will need a SSB receiver for 80m and 10m, or an spectrum analyzer for this frequency range. 
 The instructions are given for a frequency translation of -12khz. If you want to use a different translation frequency, it is recommended to run the procedure in the desired translation mode. While the overall approach is the same, frequencies will change, so if in doubt, we recommend to stick to -12kHz translation.
 
-##### Preparation
-1. Set the frequency translation to -12khz 
-1. Set power to 0.5W
-1. Connect dummy load or attenuator, if nothing else is available, use an antenna.
-1. The mcHF is always used to **transmit** the signal **in USB mode**!
-1. The second receiver is always used to **receive** the signal **in LSB mode**!
+##### 所需准备 `Preparation`
+1. 设置转换频率为 -12khz `Set the frequency translation to -12khz` 
+1. 设置输出功率为 0.5瓦 `Set power to 0.5W`
+1. 连接假负载或衰减器，如果没有其他可用的，则使用天线。 `Connect dummy load or attenuator, if nothing else is available, use an antenna.`
+1. 注意：整个调试过程中， mcHF 只用于在 **USB 模式**下**传输**信号**！`The mcHF is always used to **transmit** the signal **in USB mode**!`
+1. 注意：整个调试过程中，第二台接收机总是用于在 **LSB 模式**下**接收**信号！ `The second receiver is always used to **receive** the signal **in LSB mode**!`
  
-##### TX 80m calibration (translated mode)
-1. Switch mcHF to 80m band.
-1. Switch to **USB** mode. To switch to USB from LSB use a long press on the Mode button.
-1. Set the mcHF frequency to 3.624.000 Hz.
-1. Start "Tune". You should now be able to listen to the generated signal on a second receiver (LSB: Dial Frequency of second receiver 3.625.500, USB: 3.624.000). It should have a good strength (around S9). 
-1. Tune second receiver to 3.600.000 Hz, **LSB** (!!). 
-1. You should be able to hear a much weaker tone. Maybe you have to change the frequency of second receiver +/- 500 Hz for getting the tone in reasonable frequency. A spectrum analyzer or IQ receiver will show the weak signal around 3.599.250 Hz.
-1. Enter the "Configuration Menu", go to the "TX IQ Phase (80m)" setting. 
-1. Now change the value so that the tone can no longer be heard or is minimal. The direction to change values depends on your mcHF, e.g. you may need to set a positive or a negative value.
-1. Once you found the minimum using the "TX IQ Phase (80m)", and you still hear something, use the "TX IQ Balance (80m)" setting to further reduce the tone.
-1. You may vary both settings alternatively slightly to find the best setting. 
+##### TX 80m 校准（转换模式） `TX 80m calibration (translated mode)`
+1. 将 mcHF 转换到 80m 波段。 `Switch mcHF to 80m band.`
+1. 切换到 **USB** 模式。 要从 LSB 切换到 USB，请长按“模式”按钮。 `Switch to **USB** mode. To switch to USB from LSB use a long press on the Mode button.`
+1. 将 mcHF 频率设置为 3.624.000 Hz。 `Set the mcHF frequency to 3.624.000 Hz.`
+1. 按下F5的“Tune”键。 您现在应该能够在第二台接收机上收听生成的信号（LSB：第二台接收器的显示频率 3.625.500，USB：3.624.000）。 它应该有很好的强度（S9左右）。 `Start "Tune". You should now be able to listen to the generated signal on a second receiver (LSB: Dial Frequency of second receiver 3.625.500, USB: 3.624.000). It should have a good strength (around S9).`
+1. 将第二台接收机调至 3.600.000 Hz，**LSB** (!!)。 `Tune second receiver to 3.600.000 Hz, **LSB** (!!).`
+1. 您应该能够听到弱得多的音调。 也许您必须将第二台接收机的频率更改为 +/- 500 Hz，以获得正常频率的音调。 频谱分析仪或 IQ 接收器将显示 3.599.250 Hz 附近的微弱信号。 `You should be able to hear a much weaker tone. Maybe you have to change the frequency of second receiver +/- 500 Hz for getting the tone in reasonable frequency. A spectrum analyzer or IQ receiver will show the weak signal around 3.599.250 Hz.`
+1. 进入“Configuration”菜单下，“TX IQ Phase (80m)”子项。 `Enter the "Configuration Menu", go to the "TX IQ Phase (80m)" setting.`
+1. 现在更改该值，以便不再能听到音调或音调最小。 更改值的方向取决于您的 mcHF，例如 您可能需要设置正值或负值。 `Now change the value so that the tone can no longer be heard or is minimal. The direction to change values depends on your mcHF, e.g. you may need to set a positive or a negative value.`
+1. 如果您使用“TX IQ Phase (80m)”找到的最小值，仍然听到一些声音，请使用“TX IQ Balance (80m)”设置进一步降低音调的声音。 `Once you found the minimum using the "TX IQ Phase (80m)", and you still hear something, use the "TX IQ Balance (80m)" setting to further reduce the tone.`
+1. 您可以交替微调这两种设置以找到最佳设置。`You may vary both settings alternatively slightly to find the best setting.`
 
-##### TX 10m calibration (translated mode)
-You simply repeat all steps for the 80m band. Only this time in the 10m band and using the TX IQ Balance/Phase 10m settings. The initial USB frequency should be 28.124.000 Mhz (Receive for monitoring original TX signal is LSB: 28.125.500, USB: 28.124.000).  The second receiver's LSB (!!) frequency for calibration purposes is 28.100.000 khz. A spectrum analyzer or IQ receiver will show the weak signal around 28.099.250 Hz.
+##### TX 10m 校准（转换模式）`TX 10m calibration (translated mode)`
+您只需在10m波段重复在80m频段所做的所有步骤。 不过这一次须在 10m 波段并使用 TX IQ Balance/Phase 10m 设置。 USB 初始频率应为 28.124.000 Mhz（用于监测原始 TX 信号的接收为 LSB：28.125.500，USB：28.124.000）。 用于校准目的的第二台接收器的 LSB (!!) 频率是 28.100.000 khz。 频谱分析仪或 IQ 接收器将显示 28.099.250 Hz 附近的微弱信号。
+> You simply repeat all steps for the 80m band. Only this time in the 10m band and using the TX IQ Balance/Phase 10m settings. The initial USB frequency should be 28.124.000 Mhz (Receive for monitoring original TX signal is LSB: 28.125.500, USB: 28.124.000).  The second receiver's LSB (!!) frequency for calibration purposes is 28.100.000 khz. A spectrum analyzer or IQ receiver will show the weak signal around 28.099.250 Hz.
 
-##### CW TX 10m/80m calibration [from version 1.5.7]
-1. Set USB mode on mcHF. (Yes!)
-1. Set Frequency Translation to OFF
-1. Set LSB mode on second receiver.
-1. Set mcHF and second receiver to 80m: dial frequency 3624.00 kHz. Now minimize received signal using CW TX IQ/Phase settings for 80m.
-1. Repeat the last step for dial frequency 28.124.00 kHz and minimize with CW TX IQ/Phase settings for 10m..
-1. Restore original frequency translation mode.
+##### CW TX 10m/80m 校准 [从版本 1.5.7 开始] `CW TX 10m/80m calibration [from version 1.5.7]`
+1. 设置 mcHF 为 USB 模式（没错!) `Set USB mode on mcHF. (Yes!)`
+1. 将频率转换模式设置为关闭 `Set Frequency Translation to OFF`
+1. 将第二台接收机上的模式设置为 LSB。 `Set LSB mode on second receiver.`
+1. 将 mcHF 和第二台接收机设置为 80m 波段，频率为 3624.00 kHz。 调节 80m CW TX IQ/Phase 设置让接收的信号最小。 `Set mcHF and second receiver to 80m: dial frequency 3624.00 kHz. Now minimize received signal using CW TX IQ/Phase settings for 80m.`
+1. 针对面板频率 28.124.00 kHz 重复上一步骤，调节 10m CW TX IQ/Phase 设置让接收的信号最小。 `Repeat the last step for dial frequency 28.124.00 kHz and minimize with CW TX IQ/Phase settings for 10m.`
+1. 恢复原来设置的转换频率模式 `Restore original frequency translation mode.`
 
 Do NOT use CW for setting this because of the settings for frequency of second receiver would differ. Why make it complicate if it can be done simply?
  
