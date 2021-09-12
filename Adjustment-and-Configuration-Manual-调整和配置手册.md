@@ -1,10 +1,10 @@
 # 基本校准和设置步骤
->`Essential Calibration and Setup Steps`
+>Essential Calibration and Setup Steps
  
 Dirk275 5月11日编辑本页·83次修订 JustSoft翻译
 
 完成组装并加载固件后，您就应该执行无数不少的非常重要的设置和校准工作。除本文提及外还有许多项需要配置，但这里列出的都是必须首先完成的。而且在大多数情况下这些配置和校准无须再次执行，除非您修改的硬件或改进的固件被要求需要重新校准。
-> `Once you finished the assembly and loading the firmware, you should run through a number of important setup steps and calibrations. There are plenty more things to configure, but the ones listed here should be done initially. And in most cases, you will not have to touch these again unless you modify the hardware or the firmware improves and you are asked to re-calibrate. `
+>Once you finished the assembly and loading the firmware, you should run through a number of important setup steps and calibrations. There are plenty more things to configure, but the ones listed here should be done initially. And in most cases, you will not have to touch these again unless you modify the hardware or the firmware improves and you are asked to re-calibrate.
 
 1. [输入测试 `Input Test`](#输入测试-input-test)
 1. [触摸屏设置 `Touchscreen Setup`](#触摸屏设置-touchscreen-setup)
@@ -272,28 +272,32 @@ The instructions are given for a frequency translation of -12khz. If you want to
 4. 如果显示的电压低于已知的电源电压，请增加设置直到显示正确的电压。`If the displayed voltage is lower than the known supply voltage, increase the setting until the correct voltage is displayed.`
 5. 长按“MENU”或“EXIT”按钮（F1）保存配置 `Save configuration by long press on "MENU" or "EXIT" button (F1)`
 
-## Frequency Calibration
-The Si570 is fairly well calibrated, yet even 10ppm accuracy mean 100 Hz @ 10Mhz and almost 300Hz at 28Mhz. The mcHF firmware permits to fine tune the calibration. 
-Equipment needed: 
-- Either an as exact and as high as possible reference frequency signal (single carrier, no modulated signal OR a strong broadcast station) (RX calibration approach)
-- OR a precise frequency counter (TX calibration approach).
+## 频率校准 `Frequency Calibration`
+Si570 校准得相当好，但即使是 10ppm 精度也意味着在 10Mhz 有 100 Hz 误差或在 28Mhz 几乎 300Hz 的频率偏差，好在 mcHF 固件允许微调校准。
+> The Si570 is fairly well calibrated, yet even 10ppm accuracy mean 100 Hz @ 10Mhz and almost 300Hz at 28Mhz. The mcHF firmware permits to fine tune the calibration. 
+
+所需设备 `Equipment needed`: 
+- 尽可能精确和尽可能高的参考频率信号（单载波，无调制信号或强广播电台）（RX 校准方法） `Either an as exact and as high as possible reference frequency signal (single carrier, no modulated signal OR a strong broadcast station) (RX calibration approach)`
+- 或者一个高精度频率计(TX 校准方法)。 `OR a precise frequency counter (TX calibration approach).`
  
-Preparation: Bring the mcHF upto the normal operating temperature of the TCXO (can take up to 15 minutes).
+准备工作：放置 mcHF 在 TCXO 的正常工作温度（最多可能需要 15 分钟）。
+> Preparation: Bring the mcHF upto the normal operating temperature of the TCXO (can take up to 15 minutes).
 
-Frequency calibration can be done either in TX or in RX mode and has only to be done in one of the modes, not both! The calibration -once done and saved- is then valid for both: RX AND TX.
+频率校准可以在 TX 或 RX 模式下完成，并且只能在其中一种模式下完成，而不是同时在这两种模式下完成！ 校准一旦完成并保存即对两者都有效：RX 和 TX。
+> Frequency calibration can be done either in TX or in RX mode and has only to be done in one of the modes, not both! The calibration -once done and saved- is then valid for both: RX AND TX.
 
-### TX calibration approach  [from firmware 1.5.8]
-1. Set a "FM" mode (FM-N or FM-W)
-1. Set input to DIG, do not connect USB cable. Alternatively you may also use any other input mode, be sure to have no input signal. 
-1. Connect frequency counter to mcHF Antenna port (via attenuator)
-1. Start "Tune"
-1. Go into the configuration, item "Frequency Calib.". Now change the PPM value so that frequency counter displays frequency shown on mcHF display.
-1. Save configuration by long press on "MENU" or "EXIT" button (F1)
+### TX 校准方法 [从版本 1.5.8 开始] `TX calibration approach  [from firmware 1.5.8]`
+1. 设置为 “FM” 模式（FM-N 或 FM-W） `Set a "FM" mode (FM-N or FM-W)`
+1. 将信号输入设置为 DIG，但不要连接 USB 线。 或者您也可以使用任何其他输入模式，请确保没有输入信号。 `Set input to DIG, do not connect USB cable. Alternatively you may also use any other input mode, be sure to have no input signal.`
+1. 将频率计数器连接到 mcHF 天线端口（通过衰减器） `Connect frequency counter to mcHF Antenna port (via attenuator)`
+1. 按下 "Tune" 键 `Start "Tune"`
+1. 进入 "Configuration Menu" 菜单 “Frequency Calib.”子项。 更改 PPM 值，使 mcHF 显示屏上显示的频率为频率计数器显示的频率。 `Go into the configuration, item "Frequency Calib.". Now change the PPM value so that frequency counter displays frequency shown on mcHF display.`
+1. 长按 "MENU" 或 "EXIT" 按键 (F1) 保存已修改的配置 `Save configuration by long press on "MENU" or "EXIT" button (F1)`
 
-### RX calibration approach [from firmware 1.5.8]
-1. Set demodulation mode to "SAM"
-1. Tune into China Radio International on the 16m or 19m band (do this at daytime). You can take any other broadcast station, but China Radio International/Radio Romania Intl are well known for being exactly on the accurate frequency. Many broadcast stations are NOT on the accurate frequency, e.g. Voice of Turkey, Voice of Iran, most (if not all) Brazilian radio stations etc. Alternatively use a well-calibrated signal generator with a frequency as high as possible (28MHz). 
-1. Wait until the SAM demodulator has captured the carrier and the carrier frequency is displayed in the small frequency display and the small frequency display is stable 
-1. Go into Configuration menu to "Frequency Calib." Adjust the PPM value until the small frequency display shows exactly xxxxxx.000 Hz
-1. Save configuration by long press on "MENU" or "EXIT" button (F1)
+### RX 校准方法 [从版本 1.5.8 开始] `RX calibration approach [from firmware 1.5.8]`
+1. 设置调制模式为 "SAM" `Set demodulation mode to "SAM"`
+1. 收听 16m 或 19m 频段的中国国际广播电台（白天）。 您可以使用任何其他广播电台，但中国国际广播电台/罗马尼亚国际广播电台以准确的频率而闻名。 许多广播电台并不在准确的频率上，例如 土耳其之声、伊朗之声、大多数（如果不是全部）巴西广播电台等。或者使用频率尽可能高 (28MHz) 的经过良好校准的信号发生器。 `Tune into China Radio International on the 16m or 19m band (do this at daytime). You can take any other broadcast station, but China Radio International/Radio Romania Intl are well known for being exactly on the accurate frequency. Many broadcast stations are NOT on the accurate frequency, e.g. Voice of Turkey, Voice of Iran, most (if not all) Brazilian radio stations etc. Alternatively use a well-calibrated signal generator with a frequency as high as possible (28MHz).`
+1. 等待SAM解调器捕获到载波，小频率显示中显示载波频率，小频率显示稳定 `Wait until the SAM demodulator has captured the carrier and the carrier frequency is displayed in the small frequency display and the small frequency display is stable`
+1. 进入 "Configuration Menu" 菜单到 “Frequency Calib.”。 调整 PPM 值，直到小频率显示准确显示 xxxxxx.000 Hz `Go into Configuration menu to "Frequency Calib." Adjust the PPM value until the small frequency display shows exactly xxxxxx.000 Hz`
+1. 长按 "MENU" 或 "EXIT" 按键 (F1) 保存已修改的配置  `Save configuration by long press on "MENU" or "EXIT" button (F1)`
 
