@@ -47,51 +47,58 @@ If you see "Touch (no cntlr)" but no coordinates, then the firmware cannot speak
 *  如果您没有安装 MCP9801 温度传感器（例如 mcHF 0.6.x），请将 TCXO 设置为 OFF `If you have no MCP9801 temperature sensor fitted (mcHF 0.6.x for instance), set TCXO to OFF`
 
 
-## SWR/Power Meter Reverse/Forward Orientation SWR驻波/反向/正向功率计
-If you finished the PA and you can measure HF output coming out of the mcHF in Tune mode, but SWR meter does not show a proper SWR and no power is shown on the meters of the mcHF, you most likely will have to switch the orientation of the SWR meter in software. Go to the "Configuration" menu and set "SWR/PWR Meter FWD/REV Swap" to "ON". 如果您完成了 PA 并且您可以在调谐模式下测量来自 mcHF 的 HF 输出，但是 SWR 表没有显示正确的 SWR 并且 mcHF 的表上没有显示功率，您很可能需要在软件中切换 SWR 表的方向。进入“Configuration Menu”并将“SWR/PWR Meter FWD/REV Swap”设置为“ON”。
+## SWR驻波/反向/正向功率计 `SWR/Power Meter Reverse/Forward Orientation`
+如果您完成了 PA 并且您可以在调谐模式下测量来自 mcHF 的 HF 输出，但是 SWR 表没有显示正确的 SWR 并且 mcHF 的表上没有显示功率，您很可能需要在软件中切换 SWR 表的方向。进入“Configuration Menu”并将“SWR/PWR Meter FWD/REV Swap”设置为“ON”。
+> If you finished the PA and you can measure HF output coming out of the mcHF in Tune mode, but SWR meter does not show a proper SWR and no power is shown on the meters of the mcHF, you most likely will have to switch the orientation of the SWR meter in software. Go to the "Configuration" menu and set "SWR/PWR Meter FWD/REV Swap" to "ON". 
 
-## PA Power Calibration PA功率校准
-What you will need: 您需要准备好：
-1. Operational PTT switch connected to the microphone/ptt connector or CW paddles connected to the CW keyer port 插入Mic/PTT插口的麦克风/PTT手麦或插入Key口的电键
-1. An ampere meter OR a power supply with sufficiently accurate current measurement (minium resolution 10mA) 一块最大量程大于2A的电流表或具有精度最少10mA的电流指示的电源
-1. A dummy load capable of handling at least 10W or more (20W or more recommended). If dummy load is not available, an alternative is an antenna (then calibration should be done only in the antenna bands and with an SWR meter to verify low SWR) 一个最少10瓦的假负载（建议最好20瓦或更高）。如果没有假负载，也可以用天线替代（PA功率校准就只能在那些天线具有低驻波的频段进行）。
+## PA功率校准 `PA Power Calibration`
+您需要准备好： `What you will need:`
+1. 插入Mic/PTT插口的麦克风/PTT手麦或插入Key口的电键 `Operational PTT switch connected to the microphone/ptt connector or CW paddles connected to the CW keyer port`
+1. 一块最大量程大于2A的电流表或具有精度最少10mA的电流指示的电源 `An ampere meter OR a power supply with sufficiently accurate current measurement (minium resolution 10mA)`
+1. 一个最少10瓦的假负载（建议最好20瓦或更高）。如果没有假负载，也可以用天线替代（PA功率校准就只能在那些天线具有低驻波的频段进行）。 `A dummy load capable of handling at least 10W or more (20W or more recommended). If dummy load is not available, an alternative is an antenna (then calibration should be done only in the antenna bands and with an SWR meter to verify low SWR)`
 
-1. [Optional 选件] HF Power Meter 射频功率计
-1. [Optional 选件] Oscilloscope 示波器
+1. [选件] 射频功率计 `[Optional] HF Power Meter` 
+1. [选件] 示波器 `[Optional] Oscilloscope`
 
-### Basic BIAS Adjustment for mcHF RF Board (upto version 0.6) mcHF射频板(直至0.6版本)的基础偏置调整
-1. [Optional] Connect dummy load or antenna. Since no actual RF is being produced if everything goes right, the mcHF doesn't have to be connected to a dummy load or antenna. But to play safe, it doesn't hurt and is required for the next calibration steps anyway.
-【可选】连上假负载或天线。实际上现阶段不是必须要接上假负载或天线的，因为如果一切都正常的话理应不会有实际的射频产生。但是为了安全起见也是为了方便下一步的校准工作现在可以接上加假负载或天，反正也不损失什么。
-1. Connect a microphone or cw paddles to your mchf 插上手麦或电键 
-1. Put an amperemeter in the positive power supply line (range 2A) and switch on mcHF 把电流表（2A量程）串入电源正极供电线并打开mcHF
-1. Choose mode _LSB_ or _USB_, the band is _not_ important. 换为_LSB_或_USB_模式，不用管在哪个频段
-1. Make sure nothing is connected to the extern line in port of the TRX. 确认设备的_Line In_端口没有插入任何东西
-1. If you use a microphone wit PTT switch, choose TX audio input to be coming from one of the "Line In" sources by long pressing M3 (multiple times). The TX audio source should show L>R (line in right channel) or L>L (line in left channel). If no microphone is connected, MIC (microphone) TX audio source will work too. 如果您使用的是带有麦克风的PTT手咪，需要多次长按M3，把发射音频来源修改为“Line In”之一，屏幕上发射音频来源应该显示为L>R(右声道线路输入)或L>L(左声道线路输入)。如果手咪上没有麦克风那么即使MIC(麦克风)为发射音频源也可以。
-1. Enter "PA Configuration Menu", "PA Bias". 进入"PA Configuration Menu"配置项下的"PA Bias"。
-1. Setting must be "0" (if not - correct it after pressing PTT briefly). 这是的值必须是"0"(如果不是 - 在短按PTT后更正为0)
-1. Press PTT or CW paddle. It is important that *no RF is being produced*. 按下PTT或电键。重要的是这个时候*不应该产生射频输出*
-1. The measured current at this point is the "start mark", write it down. Be sure to have the PA Bias set to the lowest possible value. 写下这个时候测量到的电流，作为“开始标记”。确保将PA偏置设置为尽可能的最低值。
-1. Now adjust bias so that measure current is 500mA higher than this "start mark". E.g. you measure 460mA in the previous step, so the target current is around 960mA (460+500). 现在调整*PA Bias*设置值，使测量的电流比这个“开始标记”高出 500mA。例如，您在上一步中测量了 460mA，因此目标电流约为 960mA（460+500）。
+### mcHF射频板(直至0.6版本)的基础偏置调整 `Basic BIAS Adjustment for mcHF RF Board (upto version 0.6)`
+1. 【可选】连上假负载或天线。实际上现阶段不是必须要接上假负载或天线的，因为如果一切都正常的话理应不会有实际的射频产生。但是为了安全起见也是为了方便下一步的校准工作现在可以接上加假负载或天，反正也不损失什么。 `[Optional] Connect dummy load or antenna. Since no actual RF is being produced if everything goes right, the mcHF doesn't have to be connected to a dummy load or antenna. But to play safe, it doesn't hurt and is required for the next calibration steps anyway.
+`
+1. 插上手麦或电键 `Connect a microphone or cw paddles to your mchf`
+1. 把电流表（2A量程）串入电源正极供电线并打开mcHF `Put an amperemeter in the positive power supply line (range 2A) and switch on mcHF`
+1. 换为_LSB_或_USB_模式，不用管在哪个频段 `Choose mode _LSB_ or _USB_, the band is _not_ important.`
+1. 确认设备的_Line In_端口没有插入任何东西 `Make sure nothing is connected to the extern line in port of the TRX.`
+1. 如果您使用的是带有麦克风的PTT手咪，需要多次长按M3，把发射音频来源修改为“Line In”之一，屏幕上发射音频来源应该显示为L>R(右声道线路输入)或L>L(左声道线路输入)。如果手咪上没有麦克风那么即使MIC(麦克风)为发射音频源也可以。 `If you use a microphone wit PTT switch, choose TX audio input to be coming from one of the "Line In" sources by long pressing M3 (multiple times). The TX audio source should show L>R (line in right channel) or L>L (line in left channel). If no microphone is connected, MIC (microphone) TX audio source will work too.`
+1. 进入"PA Configuration Menu"配置项下的"PA Bias"。 `Enter "PA Configuration Menu", "PA Bias".`
+1. 这是的值必须是"0"(如果不是 - 在短按PTT后更正为0) `Setting must be "0" (if not - correct it after pressing PTT briefly).`
+1. 按下PTT或电键。重要的是这个时候*不应该产生射频输出* `Press PTT or CW paddle. It is important that *no RF is being produced*.`
+1. 写下这个时候测量到的电流，作为“开始标记”。确保将PA偏置设置为尽可能的最低值。 `The measured current at this point is the "start mark", write it down. Be sure to have the PA Bias set to the lowest possible value.`
+1. 现在调整*PA Bias*设置值，使测量的电流比这个“开始标记”高出 500mA。例如，您在上一步中测量了 460mA，因此目标电流约为 960mA（460+500）。 `Now adjust bias so that measure current is 500mA higher than this "start mark". E.g. you measure 460mA in the previous step, so the target current is around 960mA (460+500).`
 
-#### FAQ PA Bias PA偏置校准的常见问题及解答
+#### PA偏置校准的常见问题及解答 `FAQ PA Bias`
 
-##### Q: I am not able to reach the 500mA increase even at PA Bias value 115. What can I do? 即使已经将*PA Bias*值调整为115了，我仍然无法达到 500mA的电流增加。我该怎么办？
-A: Be sure to use none-defective, genuine RD16HHF. If one of the 2 PA mosfet is defective, for obvious reason, it is difficult to achieve the 500mA current increase. 请务必使用无缺陷的正品RD16HHF。2只功放MOSFET管中的任何一只出现故障，那很明显的原因就很难达到500mA的电流增加。 
+##### Q: 即使已经将*PA Bias*值调整为115了，我仍然无法达到 500mA的电流增加。我该怎么办？ `I am not able to reach the 500mA increase even at PA Bias value 115. What can I do?`
+A: 请务必使用无缺陷的正品RD16HHF。2只功放MOSFET管中的任何一只出现故障，那很明显的原因就很难达到500mA的电流增加。 `Be sure to use none-defective, genuine RD16HHF. If one of the 2 PA mosfet is defective, for obvious reason, it is difficult to achieve the 500mA current increase.`
 
-##### Q: I checked, both MOSFETs are okay. What can I do now? 我检查过了两只MOSFET都没有问题。我现在能做什么？
-Some RD16HHF required a higher bias voltage to achieve the desired bias current. A modification to the bias voltage regulator U18 can help here. A resistor of 3k3 between pin 1 and 4 increases the bias voltage range by 0.8V. If this is still not sufficient use 2k2, which provides an increase of 1.2V. If these modification still not get you into the 500mA, check the PA transistors again and consider replacing them. 有一些RD16HHF管子需要更高的偏置电压才能实现所需的偏置电流。可以参照对偏置电压调节器 U18 的修改。在引脚 1 和 4 之间并入一只 3k3 电阻，可以将偏置电压范围增加 0.8V。如果这仍然不够，使用 2k2，它可以将偏置电压增加 1.2V。如果这些修改仍然不能让您实现 500mA的电流增值，请再次检查MOSFET功放管是否损坏并考虑更换它们。
+##### Q: 我检查过了两只MOSFET都没有问题。我现在能做什么？ `I checked, both MOSFETs are okay. What can I do now?`
+A: 有一些RD16HHF管子需要更高的偏置电压才能实现所需的偏置电流。可以参照对偏置电压调节器 U18 的修改。在引脚 1 和 4 之间并入一只 3k3 电阻，可以将偏置电压范围增加 0.8V。如果这仍然不够，使用 2k2，它可以将偏置电压增加 1.2V。如果这些修改仍然不能让您实现 500mA的电流增值，请再次检查MOSFET功放管是否损坏并考虑更换它们。 `Some RD16HHF required a higher bias voltage to achieve the desired bias current. A modification to the bias voltage regulator U18 can help here. A resistor of 3k3 between pin 1 and 4 increases the bias voltage range by 0.8V. If this is still not sufficient use 2k2, which provides an increase of 1.2V. If these modification still not get you into the 500mA, check the PA transistors again and consider replacing them.`
  
-### TX: RF Power Adjustment 射频功率调整
-Before this step the PA Bias *must* be set using the previous steps. 在进行此步骤之前，*必须*使用前面的步骤设置好_PA偏置_。
-It is mandatory to connect a dummy load or properly tuned antenna. 必须连接假负载或调谐好的天线。
-You will need a way to measure the generated RF power. Best is to use an oscilloscope or proper RF power meter. The power meter of the UHSDR TRX can be used. But since it is not calibrated initially, it is only a rough estimation tool. 您将需要有方法来测量产生的射频功率。 最好是使用一台示波器或合适的射频功率计。 可以使用设备本身的功率计但由于它没有被最初校准，所以只能当作是一个粗略的估计工具。 
+### TX: 射频功率调整 `RF Power Adjustment`
+在进行此步骤之前，*必须*使用前面的步骤设置好_PA偏置_。
+> `Before this step the PA Bias *must* be set using the previous steps.`
+必须连接假负载或调谐好的天线。
+> `It is mandatory to connect a dummy load or properly tuned antenna.`
+您将需要有方法来测量产生的射频功率。 最好是使用一台示波器或合适的射频功率计。 可以使用设备本身的功率计但由于它没有被最初校准，所以只能当作是一个粗略的估计工具。  
+> `You will need a way to measure the generated RF power. Best is to use an oscilloscope or proper RF power meter. The power meter of the UHSDR TRX can be used. But since it is not calibrated initially, it is only a rough estimation tool.`
 
+标准的 mcHF 支持从 160m 波段至 10m波段的操作，虽然不建议在PA和天线之间没有LPF的情况下将160m波段信号传输到天线上去，但我们还是建议对从160m至10m波段各个波段都完成校准。
+> `The standard mcHF supports 160m to 10m operation, although 160m transmit into an antenna without additional LPF between PA and antenna is not recommended. It is recommended to calibrate all bands from 160m to 10m.`
 
-The standard mcHF supports 160m to 10m operation, although 160m transmit into an antenna without additional LPF between PA and antenna is not recommended. It is recommended to calibrate all bands from 160m to 10m. 标准的 mcHF 支持从 160m 波段至 10m波段的操作，虽然不建议在PA和天线之间没有LPF的情况下将160m波段信号传输到天线上去，但我们还是建议对从160m至10m波段各个波段都完成校准。
+#### 5W功率调整 `5W Power Adjustments`
 
-#### 5W Power Adjustments 5W功率调整
-The mcHF is able to produce more than 5W on most bands. However, best signal quality is achieved with 5W or less. mcHF 能够在大多数频段上输出超过 5W 的功率。 然而，最好的信号质量是在 5W 或更小的情况下实现的。
-All power levels below 5W are derived from the 5W settings, thus it is important to calibrate the 5W setting properly. 低于 5W 的所有功率档都是根据 5W 的设置而来，因此正确校准 5W 设置非常重要。
+mcHF 能够在大多数频段上输出超过 5W 的功率。 然而，最好的信号质量是在 5W 或更小的情况下实现的。
+> `The mcHF is able to produce more than 5W on most bands. However, best signal quality is achieved with 5W or less.`
+低于 5W 的所有功率档都是根据 5W 的设置而来，因此正确校准 5W 设置非常重要。
+> `All power levels below 5W are derived from the 5W settings, thus it is important to calibrate the 5W setting properly.`
 
 1. Choose mode LSB or USB. 选择 LSB 或 USB模式。
 1. Set "PA Configuration Menu", "Tune Tone" to "Single". 将“PA Configuration”菜单中的“Tune Tone”设置为“Single”。 
