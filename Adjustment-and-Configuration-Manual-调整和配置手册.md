@@ -9,12 +9,12 @@ Dirk275 5月11日编辑本页·83次修订 JustSoft翻译
 1. [输入测试 `Input Test`](#输入测试-input-test)
 1. [触摸屏设置 `Touchscreen Setup`](#触摸屏设置-touchscreen-setup)
 1. [基本设置 `Basic Setup`](#基本设置-basic-setup)
-1. [驻波表反向/正向设置 `SWR Meter Reverse/Forward Orientation`](#swrpower-meter-reverseforward-orientation)
-1. [发射PA校准 `TX PA Calibration`](#pa-power-calibration)
-1. [发射/接收 IQ的平衡校准 `TX/RX IQ Balance Calibration`](#iq-calibration)
-1. [驻波/功率计的校准 `SWR/Power Meter Calibration`](#swrpower-meter-calibration)
-1. [电压表的校准 `Voltmeter Calibration`](#voltmeter-calibration)
-1. [频率的校准 `Frequency Calibration`](#frequency-calibration)
+1. [驻波表反向/正向设置 `SWR Meter Reverse/Forward Orientation`](#swr驻波反向正向功率计-swrpower-meter-reverseforward-orientation)
+1. [发射PA校准 `TX PA Calibration`](#pa功率校准-pa-power-calibration)
+1. [发射/接收 IQ的平衡校准 `TX/RX IQ Balance Calibration`](#iq-校准-iq-calibration)
+1. [驻波/功率计的校准 `SWR/Power Meter Calibration`](#swr功率计的校准-swrpower-meter-calibration)
+1. [电压表的校准 `Voltmeter Calibration`](#电压表校准-voltmeter-calibration)
+1. [频率的校准 `Frequency Calibration`](#频率校准-frequency-calibration)
 
 ## 输入测试 `Input Test`
 您应该首先测试所有按钮和编码器是否正常工作。在启动过程中按住任意按钮将带您进入“INPUT TEST SCREEN”。如果每次开机时都出现此屏幕，则说明按钮接线错误或其他硬件问题（焊桥、gpio 引脚故障）。 屏幕上的“Keys Initial”值代表启动时按的键。如果您没有按下按钮，但“Keys Current”和“Keys Initial”仍显示相同的值，则说明该按键被卡住了。正常情况下如果没有按下任何键，“Keys Current”应该是“00000000”。
