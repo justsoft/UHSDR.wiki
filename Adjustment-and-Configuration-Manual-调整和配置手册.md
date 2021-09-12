@@ -100,39 +100,42 @@ mcHF 能够在大多数频段上输出超过 5W 的功率。 然而，最好的�
 低于 5W 的所有功率档都是根据 5W 的设置而来，因此正确校准 5W 设置非常重要。
 > `All power levels below 5W are derived from the 5W settings, thus it is important to calibrate the 5W setting properly.`
 
-1. Choose mode LSB or USB. 选择 LSB 或 USB模式。
-1. Set "PA Configuration Menu", "Tune Tone" to "Single". 将“PA Configuration”菜单中的“Tune Tone”设置为“Single”。 
-1. Set "PA Configuration Menu", "Tune Power Level" to either "5W" or to "as TX PWR" and change TX power to "5W". 将“PA Configuration”菜单中的“Tune Power Level”设置为“5W”或“as TX PWR”并将TX功率更改为“5W”
-1. Enter "PA Configuration Menu", "*xx*m 5W PWR Adjust" (replace *xx* with your bands 10, 12, ... ,160m). You will be able to change the value for a band only if the band is selected! 进入“PA Configuration”菜单下的“*xx*m 5W PWR Adjust”（将 *xx* 替换为您当前选择的频段 10、12、...、160m）。 只有选择了波段，您才能更改波段的值！
-1. Press F5 - "Tune". 按下F5 - "Tune"键  
-1. Make sure you see "5W" as power indication in the blue "TX power" box. If not, see step 3. 确保在蓝色的“TX power”框中看到“5W”作为功率指示。 如果没有，请参阅步骤 3。
-1. Set gain to achieve 5W of output power. 设置增益以达到 5W 的输出功率。
-1. If the output power is already near or over 5W with the current "5W PWR adjust" setting near its minimum, enable the "Reduce power on low bands" option (for frequencies < 8MHz) or "Reduce power on high bands" (>8 MHz) and try again. Note that after changing these options, the adjustments for all affected bands will need to be updated. 如果输出功率已经接近或超过 5W，并且当前的“5W PWR 调整”设置接近其最小值，请启用“降低低频段功率”选项（频率 < 8MHz）或“降低高频段功率”（ >8 MHz）并重试。 请注意，更改这些选项后，所有受影响频段的调整都需要更新。
-1. Press F5 - "Tune" again. 再次按 F5 - “调谐”。
+1. 选择 LSB 或 USB模式。 `Choose mode LSB or USB.`
+1. 将“PA Configuration”菜单中的“Tune Tone”设置为“Single”。 `Set "PA Configuration Menu", "Tune Tone" to "Single".` 
+1. 将“PA Configuration”菜单中的“Tune Power Level”设置为“5W”或“as TX PWR”并将TX功率更改为“5W” `Set "PA Configuration Menu", "Tune Power Level" to either "5W" or to "as TX PWR" and change TX power to "5W".`
+1. 进入“PA Configuration”菜单下的“*xx*m 5W PWR Adjust”，(将 *xx* 替换为您当前选择的频段 10、12、...、160m)。 只有选择了波段，您才能更改波段的值！ `Enter "PA Configuration Menu", "*xx*m 5W PWR Adjust" (replace *xx* with your bands 10, 12, ... ,160m). You will be able to change the value for a band only if the band is selected!`
+1. 按下F5 - "Tune"键。 `Press F5 - "Tune".`
+1. 确保在蓝色的“TX power”框中看到“5W”作为功率指示。 如果没有，请参阅步骤 3。 `Make sure you see "5W" as power indication in the blue "TX power" box. If not, see step 3.`
+1. 设置增益以达到 5W 的输出功率。 `Set gain to achieve 5W of output power.`
+1. 如果输出功率已经接近或超过 5W，并且当前的“5W PWR 调整”设置接近其最小值，请启用“降低低频段功率”选项（频率 < 8MHz）或“降低高频段功率”（ >8 MHz）并重试。 请注意，更改这些选项后，所有受影响频段的调整都需要更新。 `If the output power is already near or over 5W with the current "5W PWR adjust" setting near its minimum, enable the "Reduce power on low bands" option (for frequencies < 8MHz) or "Reduce power on high bands" (>8 MHz) and try again. Note that after changing these options, the adjustments for all affected bands will need to be updated.`
+1. 再次按 F5 - “调谐”。 `Press F5 - "Tune" again.`
 
-#### TX: Adjustment For Maximum RF Power 调整最大射频功率
-Procedure to setup RF power in `Full Power` menu for each frequency band you intend to use, the standard mcHF supports 160m to 10m operation, although 160m transmit without additional LPF between PA and antenna is not recommended. 以下是为想要使用全功率“Full Power”的各个频段下设置射频功率的过程，标准 mcHF 支持 160m 到 10m 操作，尽管不建议在 PA 和天线之间没有额外 LPF 的情况下进行 160m 传输。
+#### TX: 调整最大射频功率 `Adjustment For Maximum RF Power`
+以下是为想要使用全功率“Full Power”的各个频段下设置射频功率的过程，标准 mcHF 支持 160m 到 10m 操作，尽管不建议在 PA 和天线之间没有额外 LPF 的情况下进行 160m 传输。
+> `Procedure to setup RF power in `Full Power` menu for each frequency band you intend to use, the standard mcHF supports 160m to 10m operation, although 160m transmit without additional LPF between PA and antenna is not recommended.`
 
-1. Choose mode LSB or USB. 选择 LSB 或 USB 模式
-1. Set "PA Configuration Menu", "Tune Tone" to "Single". 将“PA Configuration”菜单中的“Tune Tone”设置为“Single”。
-1. Set "PA Configuration Menu", "Tune Power Level" to either "Full" or to "as TX PWR" and change TX power to "Full" 将“PA Configuration”菜单中“Tune Power Level”设置为“Full”或“as TX PWR”并将TX power更改为“Full”
-1. Enter "PA Configuration Menu", "*xx*m Full PWR Adjust" (replace *xx* with your bands10, 12, ... ,160m). You will be able to change the value for a band only if the band is selected! 进入“PA Configuration”菜单中的“*xx*m Full PWR Adjust”（用您的bands10, 12, ... ,160m 替换*xx*）。只有选择了波段，您才能更改波段的值！
-1. Press F5 - "Tune".  按 F5 - “Tune”按钮
-1. Make sure you see "Full" as power indication in the blue "TX power" box. If not, see step 3. 确保在蓝色的“TX power”框中看到“Full”作为电源指示。如果没有，请参阅步骤 3。
-1. Set the gain up to the point, where RF power stays at maximum and only DC current increases 将增益设置到射频功率保持最大且仅直流电流刚开始增加的点
-1. Reduce the gain back to get approximately 1dB less RF power (down-to 79%). To avoid possible instability of the PA a setting power back -1.5dB (down to 70%) is recommended. 将增益降低回大约 1dB 的射频功率（低至 79%）。为避免 PA 可能出现的不稳定，建议将功率回退 -1.5dB（低至 70%）。
+1. 选择 LSB 或 USB 模式 `Choose mode LSB or USB.`
+1. 将“PA Configuration”菜单中的“Tune Tone”设置为“Single”。 `Set "PA Configuration Menu", "Tune Tone" to "Single".`
+1. 将“PA Configuration”菜单中“Tune Power Level”设置为“Full”或“as TX PWR”并将TX power更改为“Full” `Set "PA Configuration Menu", "Tune Power Level" to either "Full" or to "as TX PWR" and change TX power to "Full"`
+1. 进入“PA Configuration”菜单中的“*xx*m Full PWR Adjust”（用您的bands10, 12, ... ,160m 替换*xx*）。只有选择了波段，您才能更改波段的值！ `Enter "PA Configuration Menu", "*xx*m Full PWR Adjust" (replace *xx* with your bands10, 12, ... ,160m). You will be able to change the value for a band only if the band is selected!`
+1. 按 F5 - “Tune”按钮 `Press F5 - "Tune".`
+1. 确保在蓝色的“TX power”框中看到“Full”作为电源指示。如果没有，请参阅步骤 3。 `Make sure you see "Full" as power indication in the blue "TX power" box. If not, see step 3.`
+1. 将增益设置到射频功率保持最大且仅直流电流刚开始增加的点。 `Set the gain up to the point, where RF power stays at maximum and only DC current increases.`
+1. 将增益降低回大约 1dB 的射频功率（低至 79%）。为避免 PA 可能出现的不稳定，建议将功率回退 -1.5dB（低至 70%）。 `Reduce the gain back to get approximately 1dB less RF power (down-to 79%). To avoid possible instability of the PA a setting power back -1.5dB (down to 70%) is recommended.`
 
-Using the integrated two tone signal generator, you can also adjust for nice looking two tone signal with an oscilloscope instead of using the above procedure. You will have lower maximum output power settings when using this method, since it will keep you in the (more) linear range of the PA. 使用集成的双音信号发生器，您还可以使用示波器调整漂亮的双音信号，而不是使用上述过程。 使用此方法时，您的最大输出功率设置将较低，因为它会使您保持在 PA 的（更多）线性范围内。
+使用集成的双音信号发生器，您还可以使用示波器调整出漂亮的双音信号，而不是使用上述过程。 使用此方法时，您的最大输出功率设置将较低，因为它会使您保持在 PA 的（更多）线性范围内。
+> `Using the integrated two tone signal generator, you can also adjust for nice looking two tone signal with an oscilloscope instead of using the above procedure. You will have lower maximum output power settings when using this method, since it will keep you in the (more) linear range of the PA.`
 
-#### TX: Adjustment RF Power Meter
-The RF Power Meter should be calibrated to show proper values. Calibration needs to be done for some but not all bands, the software calculates the values for other bands.
+#### TX: 调整射频功率计 `Adjustment RF Power Meter`
+射频功率计应先行校准以显示正确的值。 需要对某些波段而非所有波段进行校准，软件会计算其他波段的值。
+> `The RF Power Meter should be calibrated to show proper values. Calibration needs to be done for some but not all bands, the software calculates the values for other bands.`
 
-1. Choose mode LSB or USB. 
-1. Choose 5W power
-1. Set "PA Configuration Menu", "Tune Tone" to "Single".
-1. Enter "PA Configuration Menu", "*xx*m Coupling Adj." (replace *xx* with 15, 20, 40, 80 ,160). You will be able to change the value for a band only if the band is selected!
-1. Press F5 - "Tune".  
-1. Set the coupling up to the point, where RF power meter shows roughly 5W.
+1. 将模式切换到 LSB 或 USB。 `Choose mode LSB or USB.`
+1. 功率选择为5瓦 `Choose 5W power`
+1. 进入 "PA Configuration" 菜单，将 "Tune Tone" 设置为 "Single"。 `Set "PA Configuration Menu", "Tune Tone" to "Single".`
+1. 进入 "PA Configuration" 菜单，"*xx*m Coupling Adj." 子项(替换其中*xx*为当前的频段，如15, 20, 40, 80 ,160)。您将可以也只能改变这个频段的值。 `Enter "PA Configuration Menu", "*xx*m Coupling Adj." (replace *xx* with 15, 20, 40, 80 ,160). You will be able to change the value for a band only if the band is selected!`
+1. 按下 F5 - "Tune"。 `Press F5 - "Tune".` 
+1. 将耦合调整值设置到射频功率计显示大约 5W 的点。 `Set the coupling up to the point, where RF power meter shows roughly 5W.`
 
 ### TX: FM And Digital Modes  
 Please, keep in mind that transmitting FM or digital modes means there is a continuous carrier of a chosen power present at the RF output. It is highly advisable to have an adequate cooling of PA stage.  
