@@ -1,18 +1,20 @@
-# Essential Calibration and Setup Steps 基本校准和设置步骤
+# 基本校准和设置步骤
+>`Essential Calibration and Setup Steps`
+ 
 Dirk275 5月11日编辑本页·83次修订 JustSoft翻译
 
-Once you finished the assembly and loading the firmware, you should run through a number of important setup steps and calibrations. There are plenty more things to configure, but the ones listed here should be done initially. And in most cases, you will not have to touch these again unless you modify the hardware or the firmware improves and you are asked to re-calibrate. 完成组装并加载固件后，您就应该执行无数不少的非常重要的设置和校准工作。除本文提及外还有许多项需要配置，但这里列出的都是必须首先完成的。而且在大多数情况下这些配置和校准无须再次执行，除非您修改的硬件或改进的固件被要求需要重新校准。
+完成组装并加载固件后，您就应该执行无数不少的非常重要的设置和校准工作。除本文提及外还有许多项需要配置，但这里列出的都是必须首先完成的。而且在大多数情况下这些配置和校准无须再次执行，除非您修改的硬件或改进的固件被要求需要重新校准。
+> `Once you finished the assembly and loading the firmware, you should run through a number of important setup steps and calibrations. There are plenty more things to configure, but the ones listed here should be done initially. And in most cases, you will not have to touch these again unless you modify the hardware or the firmware improves and you are asked to re-calibrate. `
 
-
-1. [Input Test 输入测试](#input-test)
-1. [Touchscreen Setup 触摸屏设置](#touchscreen-setup)
-1. [Basic Setup 基本设置](#basic-setup)
-1. [SWR Meter Reverse/Forward Orientation 驻波表反向/正向设置](#swrpower-meter-reverseforward-orientation)
-1. [TX PA Calibration 发射PA校准](#pa-power-calibration)
-1. [TX/RX IQ Balance Calibration 发射/接收 IQ的平衡校准](#iq-calibration)
-1. [SWR/Power Meter Calibration 驻波/功率计的校准](#swrpower-meter-calibration)
-1. [Voltmeter Calibration 电压表的校准](#voltmeter-calibration)
-1. [Frequency Calibration 频率的校准](#frequency-calibration)
+1. [输入测试`Input Test`](#input-test)
+1. [触摸屏设置`Touchscreen Setup`](#touchscreen-setup)
+1. [基本设置`Basic Setup`](#basic-setup)
+1. [驻波表反向/正向设置`SWR Meter Reverse/Forward Orientation`](#swrpower-meter-reverseforward-orientation)
+1. [发射PA校准`TX PA Calibration`](#pa-power-calibration)
+1. [发射/接收 IQ的平衡校准`TX/RX IQ Balance Calibration`](#iq-calibration)
+1. [驻波/功率计的校准`SWR/Power Meter Calibration`](#swrpower-meter-calibration)
+1. [电压表的校准`Voltmeter Calibration`](#voltmeter-calibration)
+1. [频率的校准`Frequency Calibration`](#frequency-calibration)
 
 ## Input Test 输入测试
 You should as first action test if all buttons and encoders are working as expected. Holding down any button during startup will bring you into the "INPUT TEST SCREEN". If this screen comes up each time you power on, you have a badly wired button or another hardware issue (solder bridge, defective gpio pin). The "Keys Initial" value represents the press keys at startup time. If you don't press a button but still "Keys Current" and "Keys Initial" show the same value, you have "stuck" keys. "Keys Current" must be "00000000" if no key is pressed. 您应该首先测试所有按钮和编码器是否正常工作。在启动过程中按住任意按钮将带您进入“INPUT TEST SCREEN”。如果每次开机时都出现此屏幕，则说明按钮接线错误或其他硬件问题（焊桥、gpio 引脚故障）。 屏幕上的“Keys Initial”值代表启动时按的键。如果您没有按下按钮，但“Keys Current”和“Keys Initial”仍显示相同的值，则说明该按键被卡住了。正常情况下如果没有按下任何键，“Keys Current”应该是“00000000”。
