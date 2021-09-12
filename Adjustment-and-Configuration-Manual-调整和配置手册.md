@@ -197,72 +197,80 @@ The instructions are given for a frequency translation of -12khz. If you want to
 > If you do not adjust these settings values for all bands between 80m...10m are calculated in linear approximation. But behaviour is not linear... By adjustting these settings you will define more waypoints for a better IQ calculation over the complete range. Procedure is same as mentioned above. You have to adjust for SSB (translated mode) and CW (without translation) seperately.
 
 
-### RX IQ Adjustments [Valid from 1.5.2]
-There are two ways to adjust for IQ phase and amplitude imbalances in RX:
+### RX IQ 调整 [从版本 1.5.2 开始] `RX IQ Adjustments [Valid from 1.5.2]`
+有两种方法可以调整 RX 模式下的 IQ 相位和幅度不平衡：
+> There are two ways to adjust for IQ phase and amplitude imbalances in RX:
 
-1. Automatic IQ correction [Valid from 1.5.8]: Just go into the Configuration Menu and switch "RX IQ AUTO CORRECTION" to ON. Ready to go! No more adjustments required. This can achieve up to 65dB of mirror rejection! Thanks to Yves HB9EWY for doing a real and reliable measurement! If you believe you can do it better than 65dB with your hands on your mcHF, you will have to do the manual IQ phase and amplitude imbalance adjustment: 
+1. 自动 IQ 校正 [从版本 1.5.8 开始]：只需进入“Configuration”菜单并将“RX IQ AUTO CORRECTION”切换为 ON 就可以了， 无需更多调整。 这可以实现高达 65dB 的镜像抑制！ 感谢 Yves HB9EWY 进行了真实可靠的测量！ 如果您认为您可以在 mcHF 上做到比 65dB 更好，则必须手动进行 IQ 相位和幅度不平衡调整：
+> 1. Automatic IQ correction [Valid from 1.5.8]: Just go into the Configuration Menu and switch "RX IQ AUTO CORRECTION" to ON. Ready to go! No more adjustments required. This can achieve up to 65dB of mirror rejection! Thanks to Yves HB9EWY for doing a real and reliable measurement! If you believe you can do it better than 65dB with your hands on your mcHF, you will have to do the manual IQ phase and amplitude imbalance adjustment: 
 
-2. Manual IQ correction: You will need a signal generator for 80m and 10m. If you use a normal transmitter with a tune signal, use **USB** mode on that transmitter. Make sure you receive the strong main signal on the original RX frequency before searching the weak signal on the secondary frequency!  
+2. 手动 IQ 校正：您需要一个可以工作在 80m 和 10m 波段的信号发生器。 如果您使用带有调谐信号的普通发射器，请在该发射器上使用 **USB** 模式。 在搜索次频上的弱的信号之前，请确保您在原始RX频率上接收到强的主信号！
+> 2. Manual IQ correction: You will need a signal generator for 80m and 10m. If you use a normal transmitter with a tune signal, use **USB** mode on that transmitter. Make sure you receive the strong main signal on the original RX frequency before searching the weak signal on the secondary frequency!  
 
-##### Preparation RX Manual IQ correction
-1. Get the frequency translation to -12khz (after calibration you may set any value you want)
-1. Connect signal generator to mcHF (maybe via attenuator regarding output of signal generator) or make sure you can receive your transmitter with sufficient but not too high signal level.
-1. The mcHF is used to receive the **original signal in USB mode**, the **secondary signal in LSB mode**  !
-1. The signal generator is always used to **transmit** the signal carrier **at the given frequency**! 
+##### 准备 RX 手动 IQ 校正 `Preparation RX Manual IQ correction`
+1. 将频率转换为 -12khz（校准后您可以设置任何您想要的值） `Get the frequency translation to -12khz (after calibration you may set any value you want)`
+1. 将信号发生器连接到 mcHF（根据信号发生器的输出强度可能需要通过衰减器连接）并确保您可以接收到具有足够但不太高的信号电平的发生器。 `Connect signal generator to mcHF (maybe via attenuator regarding output of signal generator) or make sure you can receive your transmitter with sufficient but not too high signal level.`
+1. 将mcHF设置在**USB模式下接收**原始信号**，在LSB模式下接收**次要信号**！ `The mcHF is used to receive the **original signal in USB mode**, the **secondary signal in LSB mode**  !`
+1. 信号发生器始终用**给定频率**上**传输**信号载波！ `The signal generator is always used to **transmit** the signal carrier **at the given frequency**! `
 
-#####  RX Manual IQ correction: 80m calibration
-1. Set the signal generator to 3.601.000 Hz in the 80m band (If using a second TRX: 3.600.000 Hz in USB mode, activate Tune mode).
-1. Switch mcHF to 80m band at 3.600.000 Hz.
-1. Switch to **USB** mode. To switch use a long press on the Mode button.
-1. You should be able to receive the generated signal with the mcHF. 
-1. Tune mcHF to 3.624.000 Hz.
-1. Switch to **LSB** mode (!!) by a long press on the Mode button. If necessary, adjust +/- 500Hz for getting tone in reasonable frequency, if not right on spot.
-1. You should be able to hear a much weaker tone.
-1. Enter the "Configuration Menu", go to the "RX IQ Phase (80m)" setting. 
-1. Now change the value so that the tone can no longer be heard or is minimal. The direction to change values depends on your mcHF, e.g. you may need to set a positive or a negative value.
-1. Once you found the minimum using the "RX IQ Phase (80m)", and you may still hear something, use the "RX IQ Balance (80m)" setting to further reduce the tone.
-1. You may vary both settings alternatively slightly to find the best setting. 
+##### RX 手动 IQ 校正：80m 校准 `RX Manual IQ correction: 80m calibration`
+1. 将信号发生器设置为 80m 频段中的 3.601.000 Hz（如果使用第二个 TRX：USB 模式下的 3.600.000 Hz，请使用调谐模式）。 `Set the signal generator to 3.601.000 Hz in the 80m band (If using a second TRX: 3.600.000 Hz in USB mode, activate Tune mode).`
+1. 将 mcHF 切换到 80m 频段 3.600.000 Hz 的频率。 `Switch mcHF to 80m band at 3.600.000 Hz.`
+1. 切换到 **USB** 模式。 长按模式按钮切换。 `Switch to **USB** mode. To switch use a long press on the Mode button.`
+1. 您应该能够使用 mcHF 接收生成的信号。 `You should be able to receive the generated signal with the mcHF.`
+1. 将 mcHF 调谐到 3.624.000 Hz。 `Tune mcHF to 3.624.000 Hz.`
+1. 长按“Mode”按钮可切换到 **LSB** 模式 (!!)。 如果音调不正常，可以调整 +/- 500Hz 以获得正常频率的音调。 `Switch to **LSB** mode (!!) by a long press on the Mode button. If necessary, adjust +/- 500Hz for getting tone in reasonable frequency, if not right on spot.`
+1. 您应该能够听到弱得多的音调。 `You should be able to hear a much weaker tone.`
+1. 进入“Configuration Menu”菜单，进入“RX IQ Phase (80m)”设置。 `Enter the "Configuration Menu", go to the "RX IQ Phase (80m)" setting.`
+1. 更改该值，以便不再能听到音调或音调最小。 更改值的方向取决于您的 mcHF，例如 您可能需要设置正值或负值。 `Now change the value so that the tone can no longer be heard or is minimal. The direction to change values depends on your mcHF, e.g. you may need to set a positive or a negative value.`
+1. 一旦您使用“RX IQ Phase (80m)”找到最小值，您可能仍会听到一些声音，请使用“RX IQ Balance (80m)”设置进一步降低音调。 `Once you found the minimum using the "RX IQ Phase (80m)", and you may still hear something, use the "RX IQ Balance (80m)" setting to further reduce the tone.`
+1. 您可能需要反复交替微调这两种设置以找到最佳设置值。 `You may vary both settings alternatively slightly to find the best setting.`
 
-#####  RX Manual IQ correction: 10m calibration
-You simply repeat all steps for the 80m band. Only this time in the 10m band and using the RX IQ Balance/Phase 10m settings. The initial RX frequency should be 28.100.000 Mhz, **USB**, signal generator set to 28.101.000 Hz (TRX: 28.100.000, USB, Tune Mode). The secondary RX frequency for the mcHF is then 28.124.000 khz **LSB** (!!).
+##### RX 手动 IQ 校正：10m 校准 `RX Manual IQ correction: 10m calibration`
+您只需简单地重复为 80m 频段做的步骤，不过在这次需要调整 10m 波段的 RX IQ Balance/Phase 10m 设置。 初始 RX 频率应为 28.100.000 Mhz，**USB**，信号发生器设置为 28.101.000 Hz（TRX：28.100.000，USB，调谐模式）。 mcHF 的次要 RX 频率为 28.124.000 khz **LSB** (!!)。
+> You simply repeat all steps for the 80m band. Only this time in the 10m band and using the RX IQ Balance/Phase 10m settings. The initial RX frequency should be 28.100.000 Mhz, **USB**, signal generator set to 28.101.000 Hz (TRX: 28.100.000, USB, Tune Mode). The secondary RX frequency for the mcHF is then 28.124.000 khz **LSB** (!!).
 
 
-## SWR/Power Meter Calibration
-In order to have the SWR/Power meter to be more accurate, you may want to run the calibrations below. Default values are often good enough to start with but the mcHF can be fairly accurate if calibrated properly.
+## SWR/功率计的校准 `SWR/Power Meter Calibration`
+为了使 SWR/功率计更准确，您可能需要运行以下校准。 默认值通常足以可以使用，但如果校准正确，mcHF 可以相当准确。
+> In order to have the SWR/Power meter to be more accurate, you may want to run the calibrations below. Default values are often good enough to start with but the mcHF can be fairly accurate if calibrated properly.
 
-### Calibrate Zero Power Offset
-Preparation:  You have to make the resistor-change modification to the SWR hardware circuitry. If you haven't done so, the mcHF will show a message in the boot screen. 
+### 校准零功率偏移 `Calibrate Zero Power Offset`
+准备工作：您必须对 SWR 硬件电路进行电阻变化修改。 如果您还没有这样做，mcHF 将在引导屏幕中显示一条消息。
+> Preparation:  You have to make the resistor-change modification to the SWR hardware circuitry. If you haven't done so, the mcHF will show a message in the boot screen. 
 
-1. You should have done at least the PA BIAS calibration.
-2. Connect dummy load. Better safe than sorry.
-3. In Configuration Menu set "Pwr. Display mW" to "ON"
-4. Set Input to DIG, with no USB cable connected
-5. Set mode to USB or LSB
-6. Key the transmitter by pressing PTT
-7. Adjust in Configuration menu the setting "Pwr. Det. Null" so that the displayed mW power values are flickering between 0 and 2 max. Do not go lower than necessary to achieve that.
-8. In Configuration menu disable "Pwr. Display mW". It will be disabled on next boot in any case.
+1. 您至少应该已经完成了 PA BIAS 校准。 `You should have done at least the PA BIAS calibration.`
+2. 连接好假负载。 安全些总比后悔要好。`Connect dummy load. Better safe than sorry.`
+3. 在 "Configuration Menu" 菜单中将 “Pwr. Display mW” 设置为 “ON” `In Configuration Menu set "Pwr. Display mW" to "ON"`
+4. 将信号输入设置为 DIG，但不连接 USB 电缆 `Set Input to DIG, with no USB cable connected`
+5. 将模式设置为 USB 或 LSB `Set mode to USB or LSB`
+6. 按下 PTT 发射键 `Key the transmitter by pressing PTT`
+7. 在 "Configuration Menu" 菜单中调整 “Pwr. Det. Null” 设置，使显示的 mW 功率值在 0 和 最大 2 之间闪烁。 不要调的比必要的值更低。 `Adjust in Configuration menu the setting "Pwr. Det. Null" so that the displayed mW power values are flickering between 0 and 2 max. Do not go lower than necessary to achieve that.`
+8. 在 "Configuration Menu" 菜单中禁用 “Pwr. Display mW”，不过即使不现在禁用，它也会在下次启动时被自动禁用。 `In Configuration menu disable "Pwr. Display mW". It will be disabled on next boot in any case.`
 
-### Calibrate Power Coupling
-You will need a good power meter or oscilloscope in order to measure the true power emitted by the mcHF.
+### 校准功率耦合 `Calibrate Power Coupling`
+您需要一个好的功率计或示波器来测量 mcHF 发射的真实功率。
+> You will need a good power meter or oscilloscope in order to measure the true power emitted by the mcHF.
 
-1. You should have done at least the PA BIAS calibration.
-1. Connect dummy load which can handle at least 5W.
-1. Set TX power to 5W. 
-1. In Configuration menu enable "Pwr. Display mW".
-1. Set mode to USB or LSB
-1. Select lowest band you want to transmit in (80m).
-1. Go to the PA Calibration menu to the "80m  Coupling Adj." setting.
-1. Press Tune. Align as closely as possible the displayed mW value for forward power and measured power by changing the setting.
-1. Repeat this for 40m (60m), 20m (30m), 15m (10m, 12m, 17m). Bands in parentheses are using the same coupling factor.
+1. 您至少应该已经完成了 PA BIAS 校准。 `You should have done at least the PA BIAS calibration.`
+1. 连接好了一个至少可以承受5瓦功率的假负载。 `Connect dummy load which can handle at least 5W.`
+1. 将输出功率设置为 5瓦。 `Set TX power to 5W.`
+1. 在 "Configuration Menu" 菜单中将 “Pwr. Display mW” 设置为 “ON”。 `In Configuration menu enable "Pwr. Display mW".`
+1. 将模式设置为 USB 或 LSB `Set mode to USB or LSB`
+1. 选择要在 (80m) 内传输的最低频段。 `Select lowest band you want to transmit in (80m).`
+1. 进入 "PA Calibration" 菜单中的 “80m Coupling Adj.” 设置项。 `Go to the PA Calibration menu to the "80m  Coupling Adj." setting.`
+1. 按下"Tune" 按键。 通过更改设置，尽可能使正向功率和测量功率的显示 mW 值一致。 `Press Tune. Align as closely as possible the displayed mW value for forward power and measured power by changing the setting.`
+1. 对 40m (60m)、20m (30m)、15m (10m、12m、17m) 重复此操作。 括号中的波段使用相同的耦合因子。 `Repeat this for 40m (60m), 20m (30m), 15m (10m, 12m, 17m). Bands in parentheses are using the same coupling factor.`
 
-## Voltmeter Calibration ##
-The power supply voltage (12V DC) is measured and displayed in the lower left corner of the mcHF's LCD. Calibrating can be done, if the displayed value isn't correct.
+## 电压表校准 `Voltmeter Calibration` ##
+电源电压 (12V DC) 被测量并显示在 mcHF 的 LCD 的左下角。 如果显示值不正确，可以进行校准。
+> The power supply voltage (12V DC) is measured and displayed in the lower left corner of the mcHF's LCD. Calibrating can be done, if the displayed value isn't correct.
 
-1. Measure the supply voltage with a digital voltmeter (resolution 10mV) or use a precise power supply with known output voltage.
-2. Choose "Voltmeter Cal." in the "Configuration Menu"
-3. If the displayed voltage is higher than the known supply voltage, decrease the setting (default: 100) until the correct voltage is displayed.
-4. If the displayed voltage is lower than the known supply voltage, increase the setting until the correct voltage is displayed.
-5. Save configuration by long press on "MENU" or "EXIT" button (F1)
+1. 使用数字电压表（分辨率 10mV）测量电源电压或使用具有已知输出电压的精密电源。 `Measure the supply voltage with a digital voltmeter (resolution 10mV) or use a precise power supply with known output voltage.`
+2. 进入 "Configuration Menu" 菜单的 "Voltmeter Cal." 子项 `Choose "Voltmeter Cal." in the "Configuration Menu"`
+3. 如果显示的电压高于已知的电源电压，请降低设置（默认值：100）直到显示正确的电压。 `If the displayed voltage is higher than the known supply voltage, decrease the setting (default: 100) until the correct voltage is displayed.`
+4. 如果显示的电压低于已知的电源电压，请增加设置直到显示正确的电压。`If the displayed voltage is lower than the known supply voltage, increase the setting until the correct voltage is displayed.`
+5. 长按“MENU”或“EXIT”按钮（F1）保存配置 `Save configuration by long press on "MENU" or "EXIT" button (F1)`
 
 ## Frequency Calibration
 The Si570 is fairly well calibrated, yet even 10ppm accuracy mean 100 Hz @ 10Mhz and almost 300Hz at 28Mhz. The mcHF firmware permits to fine tune the calibration. 
