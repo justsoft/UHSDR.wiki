@@ -7,8 +7,8 @@ Dirk275 5月11日编辑本页·83次修订 JustSoft翻译
 > `Once you finished the assembly and loading the firmware, you should run through a number of important setup steps and calibrations. There are plenty more things to configure, but the ones listed here should be done initially. And in most cases, you will not have to touch these again unless you modify the hardware or the firmware improves and you are asked to re-calibrate. `
 
 1. [输入测试 `Input Test`](#输入测试-input-test)
-1. [触摸屏设置 `Touchscreen Setup`](#touchscreen-setup)
-1. [基本设置 `Basic Setup`](#basic-setup)
+1. [触摸屏设置 `Touchscreen Setup`](#触摸屏设置-touchscreen-setup)
+1. [基本设置 `Basic Setup`](#基本设置-basic-setup)
 1. [驻波表反向/正向设置 `SWR Meter Reverse/Forward Orientation`](#swrpower-meter-reverseforward-orientation)
 1. [发射PA校准 `TX PA Calibration`](#pa-power-calibration)
 1. [发射/接收 IQ的平衡校准 `TX/RX IQ Balance Calibration`](#iq-calibration)
@@ -33,18 +33,18 @@ If you see "Touch (no cntlr)" but no coordinates, then the firmware cannot speak
 如果您添加了触摸屏连接，请使用以下步骤检查触摸屏是否正常工作
 > If you added touchscreen connections, check if the touchscreen is working correctly using the following procedure 
 
-Skip this if you don't have the touchscreen connections fitted. 如果您没有安装触摸屏连接，请跳过此步骤。
+如果您没有安装触摸屏连接，请跳过此步骤。
+> Skip this if you don't have the touchscreen connections fitted. 
 
-1. Touch screen at any point while simultaneously pressing the boot button to start the machine 在触摸屏上按任意位置同时按下电源键启动设备
-1. Keep touch screen pressed until screen with calibration information appears 继续保持按住触摸屏直到校准画面出现
-1. Follow the instructions on the following screens (which involves calibration by touching several points on the touch screen with your touch pen or fingers) 按照屏幕上的说明进行操作（包括用触控笔或手指触摸触摸屏上的几个点进行校准）
-1. After the calibration procedure, enjoy the touchscreen functions! 较准完成后就可以享受触摸屏的功能了！
+1. 在触摸屏上按任意位置同时按下电源键启动设备 `Touch screen at any point while simultaneously pressing the boot button to start the machine`
+1. 继续保持按住触摸屏直到校准画面出现 `Keep touch screen pressed until screen with calibration information appears`
+1. 按照屏幕上的说明进行操作（包括用触控笔或手指触摸触摸屏上的几个点进行校准）`Follow the instructions on the following screens (which involves calibration by touching several points on the touch screen with your touch pen or fingers)`
+1. 较准完成后就可以享受触摸屏的功能了！`After the calibration procedure, enjoy the touchscreen functions!`
 
-## Basic Setup 基本设置
+## 基本设置 `Basic Setup`
 
-*  Go to *Standard Menu*, set _RX/TX Freq Xlate_ to *RX -12kHz*. 进入*Standard Menu*，将 _RX/TX Freq Xlate_ 设置为 *RX -12kHz*。
-*  If you have no MCP9801 temperature sensor fitted (mcHF 0.6.x for instance), set TCXO to OFF 如果您没有安装 MCP9801 温度传感器（例如 mcHF 0.6.x），请将 TCXO 设置为 OFF
- 
+*  进入*Standard Menu*，将 _RX/TX Freq Xlate_ 设置为 *RX -12kHz*。 `Go to *Standard Menu*, set _RX/TX Freq Xlate_ to *RX -12kHz*.`
+*  如果您没有安装 MCP9801 温度传感器（例如 mcHF 0.6.x），请将 TCXO 设置为 OFF `If you have no MCP9801 temperature sensor fitted (mcHF 0.6.x for instance), set TCXO to OFF`
 
 
 ## SWR/Power Meter Reverse/Forward Orientation SWR驻波/反向/正向功率计
