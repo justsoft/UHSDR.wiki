@@ -189,10 +189,12 @@ The instructions are given for a frequency translation of -12khz. If you want to
 1. 针对面板频率 28.124.00 kHz 重复上一步骤，调节 10m CW TX IQ/Phase 设置让接收的信号最小。 `Repeat the last step for dial frequency 28.124.00 kHz and minimize with CW TX IQ/Phase settings for 10m.`
 1. 恢复原来设置的转换频率模式 `Restore original frequency translation mode.`
 
-Do NOT use CW for setting this because of the settings for frequency of second receiver would differ. Why make it complicate if it can be done simply?
+不要使用 CW 进行设置，因为第二个接收器的频率设置会有所不同。 如果可以简单地完成，为什么要使它复杂化？
+> Do NOT use CW for setting this because of the settings for frequency of second receiver would differ. Why make it complicate if it can be done simply?
  
-##### Additional TX IQ settings for 20m/15m/10mup calibration [from version 2.11.79]
-If you do not adjust these settings values for all bands between 80m...10m are calculated in linear approximation. But behaviour is not linear... By adjustting these settings you will define more waypoints for a better IQ calculation over the complete range. Procedure is same as mentioned above. You have to adjust for SSB (translated mode) and CW (without translation) seperately.
+##### 20m/15m/10m 以上波段的附加 TX IQ 设置 [始于版本 2.11.79] `Additional TX IQ settings for 20m/15m/10mup calibration [from version 2.11.79]`
+如果您不针对 80m 至 10m 之间的波段进行校准，那 80m...10m 之间的所有波段的值将以线性近似计算。 但是行为不是线性的...通过调整这些设置，您将定义更多的路径关键点，以便在整个范围内进行更好的 IQ 计算。 步骤与上述相同。 您必须分别调整 SSB（转换模式）和 CW（无转换模式）。
+> If you do not adjust these settings values for all bands between 80m...10m are calculated in linear approximation. But behaviour is not linear... By adjustting these settings you will define more waypoints for a better IQ calculation over the complete range. Procedure is same as mentioned above. You have to adjust for SSB (translated mode) and CW (without translation) seperately.
 
 
 ### RX IQ Adjustments [Valid from 1.5.2]
